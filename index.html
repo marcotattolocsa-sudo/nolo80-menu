@@ -21,7 +21,7 @@ body{font-family:var(--b);-webkit-font-smoothing:antialiased;display:flex;justif
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 svg.i{display:block;width:100%;height:auto;fill:currentColor}
 
-#app{--ah:100dvh;--u:min(0.84cqw,calc(var(--ah)/190.0));container-type:inline-size;position:relative;width:min(100vw,480px);height:100vh;height:100dvh;max-height:960px;overflow:hidden;background:var(--bg0,var(--verde));transition:background .6s}
+#app{--ah:100dvh;--u:min(0.84cqw,calc(var(--ah)/200.0));container-type:inline-size;position:relative;width:min(100vw,480px);height:100vh;height:100dvh;max-height:960px;overflow:hidden;background:var(--bg0,var(--verde));transition:background .6s}
 @media(min-width:600px){#app{--ah:min(calc(100dvh - 40px),880px);border-radius:28px;height:min(100dvh - 40px,880px)}}
 
 /* pager: pages side by side, swipe or tap a pill */
@@ -107,9 +107,10 @@ details p+p{margin-top:calc(-2*var(--u))}
 /* regional */
 .reg .meta{display:flex;justify-content:space-between;align-items:center}
 .reg .meta .lbl{opacity:.75}
-.reg .price{display:flex;align-items:baseline;gap:calc(2*var(--u));background:var(--bt);color:var(--bf);border-radius:99px;padding:calc(2.2*var(--u)) calc(4.2*var(--u)) calc(2*var(--u))}
-.reg .price b{font:900 calc(8*var(--u))/.8 var(--d)}
-.reg .price i{font:500 calc(2.4*var(--u))/1 var(--m);letter-spacing:.14em;text-transform:uppercase;font-style:normal}
+.reg .tail{margin-top:auto;border-top:calc(.6*var(--u)) solid currentColor;padding-top:calc(3.4*var(--u));display:flex;justify-content:space-between;align-items:center;gap:calc(4*var(--u))}
+.reg .price{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.reg .price b{font:900 calc(15*var(--u))/.85 var(--d);color:var(--ac);white-space:nowrap}
+.reg .price i{font:500 calc(2.7*var(--u))/1 var(--m);letter-spacing:.14em;text-transform:uppercase;font-style:normal;margin-top:calc(1.4*var(--u))}
 .reg .h1{font-size:calc(17.5*var(--u));margin-top:calc(2*var(--u))}
 .reg .sub{margin-top:calc(3*var(--u));font-size:calc(3.9*var(--u))}
 .reg .courses{margin-top:calc(3.5*var(--u))}
@@ -119,7 +120,7 @@ details p+p{margin-top:calc(-2*var(--u))}
 .reg .course p{font:400 calc(3.7*var(--u))/1.36 var(--b);opacity:.9;margin-top:calc(1*var(--u))}
 .reg .wine{border-top:calc(.35*var(--u)) solid color-mix(in srgb,var(--fg) 28%,transparent);padding:calc(2.4*var(--u)) 0;display:flex;justify-content:space-between;gap:calc(4*var(--u));align-items:baseline}
 .reg .wine .t{font:600 calc(3.7*var(--u))/1.3 var(--b);text-align:right}.reg .wine .t small{display:block;font:400 calc(3.3*var(--u))/1.3 var(--b);opacity:.8}
-.reg .inc{border-top:calc(.35*var(--u)) solid color-mix(in srgb,var(--fg) 28%,transparent);padding-top:calc(3*var(--u));font:500 calc(3.6*var(--u))/1.45 var(--b)}
+.reg .inc{font:500 calc(3.8*var(--u))/1.45 var(--b)}
 
 /* dolci */
 .dolci .h1,.bev .h1{font-size:calc(17*var(--u));margin-top:calc(2*var(--u))}
@@ -254,12 +255,13 @@ function build(){
    <button class="hint lbl" data-go="1"><span>${U.hint}</span><i>→</i></button>`});
   L.menus.forEach((m,i)=>{
     secs.push({n:U.pills[m.key],t:m.theme,cls:'reg',h:`
-     <div class="meta rv" style="--i:0"><span class="lbl">${m.region} · 0${i+1}/04</span><span class="price"><b data-n="${m.price}">${money(0)}</b><i>${L.per}</i></span></div>
+     <div class="meta rv" style="--i:0"><span class="lbl">${m.region} · 0${i+1}/04</span></div>
      <h1 class="h1">${ln(m.t[0],1)}${ln(`<span class="ac">${m.t[1]}</span>`,2)}</h1>
      <p class="sub rv" style="--i:3">${m.sub}</p>
      <div class="courses">${m.c.map((x,k)=>`<div class="course rv" style="--i:${4+k}"><div class="lbl">0${k+1} · ${L.course_names[k]}</div><div class="n">${x[0]}</div><p>${x[1]}</p></div>`).join('')}
      <div class="wine rv" style="--i:7"><div class="lbl">${L.wine[0]}</div><div class="t">${L.wine[1]}<small>${L.wine[2]}</small></div></div>
-     <div class="inc rv" style="--i:8">${L.included}</div></div>`});
+     </div>
+     <div class="tail rv" style="--i:8"><div class="inc">${L.included}</div><div class="price"><b data-n="${m.price}">${money(0)}</b><i>${L.per}</i></div></div>`});
   });
   const d=L.dolci;
   secs.push({n:U.nav_dolci,t:'verde',cls:'dolci',h:`
