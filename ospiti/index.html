@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063A29" id="tc">
+<title>NoLo80 Ospiti</title>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(../font/BigShouldersDisplay-VF.ttf);font-weight:100 900}
+@font-face{font-family:"DM Mono";src:url(../font/DMMono-Medium.ttf);font-weight:500}
+@font-face{font-family:"Permanent Marker";src:url(../font/PermanentMarker-Regular.ttf)}
+@font-face{font-family:"Archivo";src:url(../font/Archivo-400.ttf);font-weight:400}
+@font-face{font-family:"Archivo";src:url(../font/Archivo-500.ttf);font-weight:500}
+@font-face{font-family:"Archivo";src:url(../font/Archivo-600.ttf);font-weight:600}
+@font-face{font-family:"Archivo";src:url(../font/Archivo-400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Archivo";src:url(../font/Archivo-800i.ttf);font-weight:800;font-style:italic}
+:root{--verde:#063A29;--foresta:#20613E;--avorio:#EFEBD9;--sabbia:#EFD8B1;--rosa:#EBA493;--nero:#05080C;
+--d:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--b:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"DM Mono",ui-monospace,Menlo,monospace;--k:"Permanent Marker","Segoe Print",cursive;
+--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--nero);overflow:hidden}
+body{font-family:var(--b);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;align-items:center}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;text-decoration:none}
+svg.i{display:block;width:100%;height:auto;fill:currentColor}
+input,textarea{font:inherit;color:inherit}
+
+#app{container-type:inline-size;position:relative;width:min(100vw,480px);height:100vh;height:100dvh;max-height:960px;overflow:hidden;background:var(--bg0,var(--verde));transition:background .6s}
+@media(min-width:600px){#app{border-radius:28px;height:min(100dvh - 40px,880px)}}
+#sc{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior:contain;transition:opacity .25s}
+#sc::-webkit-scrollbar{display:none}
+#sc.swap{opacity:0}
+
+.theme-verde{--bg:var(--verde);--fg:var(--avorio);--ac:var(--rosa);--bt:var(--rosa);--bf:var(--verde)}
+.theme-avorio{--bg:var(--avorio);--fg:var(--verde);--ac:var(--foresta);--bt:var(--foresta);--bf:var(--avorio)}
+.theme-sabbia{--bg:var(--sabbia);--fg:var(--nero);--ac:var(--foresta);--bt:var(--nero);--bf:var(--sabbia)}
+.theme-rosa{--bg:var(--rosa);--fg:var(--verde);--ac:var(--foresta);--bt:var(--verde);--bf:var(--rosa)}
+.theme-nero{--bg:var(--nero);--fg:var(--avorio);--ac:var(--rosa);--bt:var(--rosa);--bf:var(--nero)}
+.theme-foresta{--bg:var(--foresta);--fg:var(--avorio);--ac:var(--sabbia);--bt:var(--sabbia);--bf:var(--foresta)}
+.s{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:37cqw 7cqw 22cqw}
+.s::-webkit-scrollbar{display:none}
+.s>*{flex-shrink:0}
+
+/* header: logo + language, then the contrasting band */
+#hd{position:absolute;z-index:10;top:0;left:0;right:0;padding:5cqw 0 0;color:var(--hfg,var(--avorio));background:var(--bg0,var(--verde));transition:color .5s,background .6s}
+#hd .row{display:flex;justify-content:space-between;align-items:center;padding:0 7cqw}
+#hd .wm{width:21cqw;display:block}
+#lang{font:500 3cqw/1 var(--m);letter-spacing:.14em;border:.35cqw solid currentColor;border-radius:99px;padding:1.6cqw 3.2cqw;display:flex;gap:1.6cqw;align-items:center}
+#lang span{opacity:.45;transition:opacity .3s}#lang span.on{opacity:1}
+#tabs{display:flex;gap:2cqw;align-items:center;margin-top:4.2cqw;padding:2.4cqw 7cqw;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;background:var(--hfg,var(--avorio));color:var(--bg0,var(--verde));transition:background .6s,color .6s}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:500 2.9cqw/1 var(--m);text-transform:uppercase;letter-spacing:.12em;border:.35cqw solid currentColor;border-radius:99px;padding:2.4cqw 3.8cqw;opacity:.8;transition:all .35s var(--ease);white-space:nowrap;position:relative}
+.tab.on{background:var(--bg0,var(--verde));color:var(--hfg,var(--avorio));border-color:var(--bg0,var(--verde));opacity:1}
+.tab.hot::after{content:"";position:absolute;top:-.9cqw;right:-.6cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 .5cqw var(--hfg,var(--avorio));animation:ping 2s ease-in-out infinite}
+@keyframes ping{50%{transform:scale(1.35)}}
+.tab:active{transform:scale(.94)}
+
+/* type */
+.lbl{font:500 2.7cqw/1.25 var(--m);text-transform:uppercase;letter-spacing:.14em}
+.ln{display:block;overflow:hidden;padding-bottom:.6cqw;margin-bottom:-.6cqw}
+.rv{display:block;opacity:0;transform:translateY(60%);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.ln .rv{transform:translateY(105%);opacity:1}
+.in .rv{opacity:1;transform:none}
+.h1{font:900 17cqw/.84 var(--d);text-transform:uppercase}
+.h1 .ln{white-space:nowrap}
+.h1 .ac,.ac{color:var(--ac)}
+.sub{font:500 italic 4cqw/1.32 var(--b);opacity:.92;margin-top:3.4cqw}
+.hand{font-family:var(--k);color:var(--ac);display:inline-block;transform:rotate(-3deg)}
+.card{border:.4cqw solid color-mix(in srgb,var(--fg) 30%,transparent);border-radius:4cqw;padding:4cqw 4.4cqw}
+.card.fill{background:var(--bt);color:var(--bf);border-color:var(--bt)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
+.btn{display:flex;justify-content:space-between;align-items:center;background:var(--bt);color:var(--bf);border-radius:99px;padding:4.2cqw 5.4cqw;font:900 6.6cqw/1 var(--d);text-transform:uppercase;transition:transform .3s var(--ease)}
+.btn i{font:400 6.6cqw/1 var(--b);font-style:normal}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:inherit;border:.4cqw solid currentColor}
+.pill{display:inline-flex;align-items:center;gap:2cqw;border:.35cqw solid currentColor;border-radius:99px;padding:2.2cqw 3.6cqw;font:500 2.7cqw/1 var(--m);text-transform:uppercase;letter-spacing:.12em;transition:all .3s var(--ease)}
+.pill.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.todo{display:inline-block;border:.35cqw dashed currentColor;border-radius:99px;padding:1cqw 2.4cqw;font:500 2.4cqw/1 var(--m);text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-left:1.6cqw;vertical-align:middle}
+
+/* oggi */
+.oggi .h1{font-size:15cqw}
+.oggi .h1 .ln{white-space:normal}
+.oggi .ring{position:relative;width:34cqw;height:34cqw;flex:none}
+.oggi .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.oggi .ring .rg{fill:none;stroke:color-mix(in srgb,var(--fg) 25%,transparent);stroke-width:3}
+.oggi .ring .rp{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:butt;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.oggi .ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 12cqw/1 var(--d)}
+.oggi .ring b small{font:500 2.4cqw/1 var(--m);letter-spacing:.14em;display:block;text-align:center;margin-top:-4cqw;opacity:.7}
+.ckl{display:flex;flex-direction:column;gap:2.6cqw;flex:1}
+.ck{display:flex;align-items:center;gap:3cqw;font:500 3.5cqw/1.2 var(--b);text-align:left}
+.ck i{flex:none;width:5.4cqw;height:5.4cqw;border-radius:50%;border:.4cqw solid currentColor;display:grid;place-items:center;font:700 3.2cqw/1 var(--b);font-style:normal;color:transparent;transition:all .4s var(--ease)}
+.ck.on i{background:var(--ac);border-color:var(--ac);color:var(--bg);transform:scale(1.12)}
+.ck.on span{opacity:.6;text-decoration:line-through}
+.oggi .now{margin-top:6cqw}
+.oggi .now .lbl{opacity:.7;margin-bottom:2cqw}
+.oggi .now p{font:500 4.2cqw/1.3 var(--b);margin-bottom:4cqw}
+.oggi .prog{display:flex;gap:5cqw;align-items:center;margin-top:7cqw}
+.oggi .tease{margin-top:5cqw;display:flex;flex-direction:column;gap:1.6cqw;text-align:left;width:100%}
+.oggi .tease b{font:900 8cqw/.95 var(--d);text-transform:uppercase}
+.oggi .tease span{font:400 3.6cqw/1.35 var(--b);opacity:.9}
+.oggi .help{margin-top:6cqw}
+.oggi .help .lbl{opacity:.7;margin-bottom:2.4cqw}
+.oggi .help .row{gap:2.4cqw}.oggi .help .pill{flex:1;justify-content:center}
+
+/* check-in */
+.ci .h1{margin-top:2cqw}
+.fld{margin-top:5cqw}
+.fld label{display:block;font:500 2.5cqw/1 var(--m);text-transform:uppercase;letter-spacing:.14em;opacity:.7;margin-bottom:1.4cqw}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld input[type=time]{width:100%;background:transparent;border:0;border-bottom:.4cqw solid currentColor;padding:2cqw 0;font:500 4.6cqw/1.2 var(--b);outline:none;border-radius:0}
+.fld input:focus{border-bottom-color:var(--ac)}
+.fld input::placeholder{color:inherit;opacity:.35}
+.step{display:flex;align-items:center;gap:3cqw}
+.step button{width:9.6cqw;height:9.6cqw;border-radius:50%;border:.4cqw solid currentColor;font:500 5cqw/1 var(--b);display:grid;place-items:center}
+.step button:active{transform:scale(.88)}
+.step b{font:900 9cqw/1 var(--d);min-width:8cqw;text-align:center}
+.docs{display:flex;flex-direction:column;gap:2.4cqw}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:3cqw;border:.4cqw dashed color-mix(in srgb,var(--fg) 45%,transparent);border-radius:3.4cqw;padding:3cqw 3.6cqw;transition:all .4s var(--ease)}
+.doc span{font:500 3.5cqw/1.2 var(--b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc label{flex:none;cursor:pointer;margin:0;opacity:1;letter-spacing:.1em;border:.35cqw solid currentColor;border-radius:99px;padding:2cqw 3.2cqw}
+.doc input{display:none}
+.doc.ok{border-style:solid;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.note{font:400 3.1cqw/1.4 var(--b);opacity:.75;margin-top:2.4cqw}
+.chk{display:flex;gap:3cqw;align-items:flex-start;margin-top:3.4cqw;text-align:left;font:400 3.5cqw/1.35 var(--b)}
+.chk i{flex:none;width:5.6cqw;height:5.6cqw;border-radius:1.6cqw;border:.4cqw solid currentColor;display:grid;place-items:center;font:700 3.4cqw/1 var(--b);font-style:normal;color:transparent;margin-top:.2cqw;transition:all .3s var(--ease)}
+.chk.on i{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.err{color:var(--ac);font:500 2.8cqw/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;margin-top:3cqw;min-height:3cqw}
+.ci .btn{margin-top:5cqw}
+.done{display:none;text-align:left}
+.ci.sent .form{display:none}.ci.sent .done{display:block}
+.done .big{width:26cqw;height:26cqw;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font:900 15cqw/1 var(--d);margin:7cqw 0 5cqw;animation:pop .7s var(--ease)}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.15)}}
+.sum{margin-top:5cqw}
+.sum div{display:flex;justify-content:space-between;gap:4cqw;padding:2.2cqw 0;border-top:.25cqw solid color-mix(in srgb,var(--fg) 22%,transparent);font:500 3.4cqw/1.3 var(--b)}
+.sum div span:first-child{font:500 2.5cqw/1.5 var(--m);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.sum div span:last-child{text-align:right;word-break:break-word}
+
+/* casa */
+.casa .h1{margin-top:2cqw}
+.it-list{margin-top:6cqw;display:flex;flex-direction:column;gap:3cqw}
+.it-list .card h3{font:900 7.4cqw/.95 var(--d);text-transform:uppercase}
+.it-list .card p{font:400 3.7cqw/1.4 var(--b);margin-top:1.6cqw}
+.it-list .card.dash{border-style:dashed;opacity:.8}
+.casa .btn{margin-top:5cqw}
+.casa .btn.on{opacity:.6}
+
+/* quartiere */
+.area .h1{margin-top:2cqw}
+.way{margin-top:5cqw;font:500 3.5cqw/1.4 var(--b)}
+.way .lbl{opacity:.75;margin-bottom:1.4cqw}
+.plc{margin-top:3cqw;display:flex;flex-direction:column;gap:0}
+.pl{border-top:.35cqw solid color-mix(in srgb,var(--fg) 30%,transparent);padding:4cqw 0;text-align:left;width:100%;display:block}
+.pl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+.pl .n{font:900 9cqw/.95 var(--d);text-transform:uppercase}
+.pl .tg{font:500 2.5cqw/1 var(--m);letter-spacing:.12em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.pl .tg.hot{opacity:1;background:var(--ac);color:var(--bg);border-radius:99px;padding:1.2cqw 2.2cqw}
+.pl .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.pl .more>div{overflow:hidden}
+.pl.open .more{grid-template-rows:1fr}
+.pl p{font:400 3.8cqw/1.4 var(--b);margin-top:2cqw}
+.pl .go{margin-top:3cqw}
+.pl.todo2 .n{opacity:.6}
+.area .bridge{margin-top:6cqw}
+
+/* chef */
+.chef .h1{margin-top:2cqw}
+.chef .ls{margin-top:6cqw;font:400 3.8cqw/1.45 var(--b)}
+.chef .ls b{font-weight:600}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;margin-top:3cqw}
+.chip{border:.4cqw solid color-mix(in srgb,var(--fg) 40%,transparent);border-radius:4cqw;padding:3cqw 4cqw;display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;transition:all .35s var(--ease)}
+.chip b{font:900 7.4cqw/1 var(--d);text-transform:uppercase}
+.chip span{font:500 2.6cqw/1 var(--m);letter-spacing:.1em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.chip.on{background:var(--ac);color:var(--nero);border-color:var(--ac)}
+.chip.wide{width:100%;margin-top:2.6cqw}
+.chip:active{transform:scale(.96)}
+.chef .sec{margin-top:5cqw}
+.chef .sec>.lbl{opacity:.75;margin-bottom:3cqw;border-top:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent);padding-top:3.4cqw}
+.chef .rr{display:flex;justify-content:space-between;align-items:center;margin-top:3cqw}
+.chef .btn{margin-top:5cqw}
+.chef .lk{display:block;text-align:center;margin-top:4cqw;font:500 2.8cqw/1 var(--m);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:1.2cqw}
+
+/* recensione */
+.rev .h1{margin-top:2cqw}
+.rev .sec{margin-top:5cqw}
+.rev .sec>.lbl{opacity:.75;margin-bottom:3cqw}
+.srcs{display:flex;gap:2.2cqw;flex-wrap:wrap}
+.q{display:flex;flex-direction:column;gap:2cqw;margin-top:4cqw}
+.q li{list-style:none;font:500 3.8cqw/1.3 var(--b);padding-left:4.4cqw;position:relative}
+.q li::before{content:"";position:absolute;left:0;top:.55em;width:1.8cqw;height:1.8cqw;border-radius:50%;background:var(--ac)}
+.rev .btn{margin-top:5cqw}
+.rev textarea{width:100%;min-height:24cqw;background:transparent;border:.4cqw solid color-mix(in srgb,var(--fg) 40%,transparent);border-radius:3.4cqw;padding:3cqw;font:400 3.8cqw/1.4 var(--b);outline:none;resize:none}
+.rev textarea:focus{border-color:var(--ac)}
+.rev .thx{margin-top:3cqw;font:800 italic 5cqw/1.1 var(--b);color:var(--ac);display:none}
+.rev .thx.show{display:block;animation:dn .6s var(--ease)}
+@keyframes dn{from{opacity:0;transform:translateY(-2cqw)}}
+
+/* demo sheet */
+#demo{position:absolute;z-index:12;right:4cqw;bottom:4cqw;background:var(--nero);color:var(--avorio);border-radius:99px;padding:3cqw 4.6cqw;font:500 2.7cqw/1 var(--m);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:2cqw;align-items:center;box-shadow:0 .8cqw 3cqw #0007}
+#demo i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--rosa);animation:ping 2s ease-in-out infinite}
+#sheet{position:absolute;z-index:20;left:0;right:0;bottom:0;background:var(--nero);color:var(--avorio);border-radius:6cqw 6cqw 0 0;padding:6cqw 7cqw 8cqw;transform:translateY(105%);transition:transform .6s var(--ease)}
+#sheet.open{transform:none}
+#veil{position:absolute;inset:0;z-index:19;background:#0008;opacity:0;pointer-events:none;transition:opacity .4s}
+#veil.open{opacity:1;pointer-events:auto}
+#sheet h4{font:900 9cqw/.9 var(--d);text-transform:uppercase}
+#sheet h4 span{color:var(--rosa)}
+#sheet .g{margin-top:5cqw}
+#sheet .g .lbl{opacity:.7;margin-bottom:2.4cqw}
+#sheet .opts{display:flex;flex-wrap:wrap;gap:2cqw}
+#sheet .pill.on{background:var(--rosa);color:var(--nero);border-color:var(--rosa)}
+#sheet .nt{font:400 3cqw/1.4 var(--b);opacity:.7;margin-top:5cqw}
+#sheet .rs{margin-top:4cqw;font:500 2.7cqw/1 var(--m);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:1cqw}
+
+/* confetti */
+.cf{position:absolute;width:2cqw;height:2cqw;border-radius:50%;pointer-events:none;z-index:30;animation:cf 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+/* gate */
+#gate{position:absolute;inset:0;z-index:30;background:var(--verde);color:var(--avorio);padding:9cqw 7cqw 8cqw;display:flex;flex-direction:column;overflow:hidden;transition:transform 1s var(--ease)}
+#gate.out{transform:translateY(-101%)}
+#gate .gwm{width:34cqw;animation:gin 1s var(--ease) both}
+#gate .gst{position:absolute;right:-16cqw;top:14cqw;width:62cqw;color:var(--rosa);opacity:.95;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#gate .gmid{margin-top:auto;position:relative;margin-bottom:6cqw}
+#gate .gmid>.lbl{opacity:.75;margin-bottom:5cqw;animation:gin 1s .25s var(--ease) both}
+.gbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:.4cqw solid color-mix(in srgb,var(--avorio) 35%,transparent);padding:3.4cqw 0;transition:color .3s,padding .4s var(--ease);animation:gin 1s .4s var(--ease) both}
+.gbtn+.gbtn{animation-delay:.52s;border-bottom:.4cqw solid color-mix(in srgb,var(--avorio) 35%,transparent)}
+.gbtn span{font:900 22cqw/.9 var(--d);text-transform:uppercase}
+.gbtn i{font:400 9cqw/1 var(--b);font-style:normal}
+.gbtn:hover,.gbtn:active{color:var(--rosa);padding-left:3cqw}
+#gate .hand{color:var(--rosa);animation:gin 1s .8s var(--ease) both}
+#gate .gfoot{opacity:.6;animation:gin 1s 1s var(--ease) both}
+@keyframes gin{from{opacity:0;transform:translateY(5cqw)}}
+.still *{transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.ln .rv,.rv{opacity:1;transform:none}}
+</style></head>
+<body>
+<div id="app">
+  <header id="hd">
+    <div class="row"><button class="wm" id="home" aria-label="NoLo80"><svg class="i wm" xmlns="http://www.w3.org/2000/svg" viewBox="-35.4 -135.4 5998.7 1870.7" role="img" aria-label="NoLo80"><path fill="currentColor" fill-rule="evenodd" d="M80 1600V0H514L634 510L744 1336H796L740 686L716 0H1006V1600H550L430 1076L348 262H292L344 986L370 1600ZM1592 1620Q1372 1620 1273.5 1527Q1175 1434 1170 1218Q1168 1120 1167 1014Q1166 908 1166 799Q1166 690 1167 584Q1168 478 1170 380Q1175 165 1273.5 72.5Q1372 -20 1592 -20Q1813 -20 1909 72.5Q2005 165 2012 380Q2016 480 2018 586Q2020 692 2020 800.5Q2020 909 2018 1014.5Q2016 1120 2012 1218Q2005 1434 1909 1527Q1813 1620 1592 1620ZM1592 1376Q1651 1376 1681 1349.5Q1711 1323 1712 1274Q1717 1172 1719 1050Q1721 928 1721 799Q1721 670 1719 548Q1717 426 1712 324Q1711 276 1680 250Q1649 224 1592 224Q1535 224 1503.5 250Q1472 276 1470 324Q1466 426 1463.5 548Q1461 670 1461 799Q1461 928 1463.5 1050Q1466 1172 1470 1274Q1472 1323 1503.5 1349.5Q1535 1376 1592 1376ZM2179 1600V0H2479V1336H2873V1600ZM3396 1620Q3176 1620 3077.5 1527Q2979 1434 2974 1218Q2972 1120 2971 1014Q2970 908 2970 799Q2970 690 2971 584Q2972 478 2974 380Q2979 165 3077.5 72.5Q3176 -20 3396 -20Q3617 -20 3713 72.5Q3809 165 3816 380Q3820 480 3822 586Q3824 692 3824 800.5Q3824 909 3822 1014.5Q3820 1120 3816 1218Q3809 1434 3713 1527Q3617 1620 3396 1620ZM3396 1376Q3455 1376 3485 1349.5Q3515 1323 3516 1274Q3521 1172 3523 1050Q3525 928 3525 799Q3525 670 3523 548Q3521 426 3516 324Q3515 276 3484 250Q3453 224 3396 224Q3339 224 3307.5 250Q3276 276 3274 324Q3270 426 3267.5 548Q3265 670 3265 799Q3265 928 3267.5 1050Q3270 1172 3274 1274Q3276 1323 3307.5 1349.5Q3339 1376 3396 1376ZM4403 1620Q4186 1620 4087 1527Q3988 1434 3979 1218Q3978 1195 3978.5 1172.5Q3979 1150 3980 1128Q3981 1106 3983 1084Q3994 974 4035.5 910Q4077 846 4159 810V766Q4104 745 4061 697.5Q4018 650 4003 578Q3998 554 3994.5 516Q3991 478 3989.5 441Q3988 404 3989 382Q3998 166 4094 73Q4190 -20 4403 -20Q4616 -20 4711.5 73Q4807 166 4817 382Q4818 404 4816.5 441Q4815 478 4811.5 516Q4808 554 4803 578Q4788 650 4745.5 697.5Q4703 745 4647 766V812Q4721 848 4765.5 912Q4810 976 4823 1084Q4828 1117 4828.5 1150Q4829 1183 4827 1218Q4818 1434 4719.5 1527Q4621 1620 4403 1620ZM4403 1376Q4466 1376 4496.5 1345.5Q4527 1315 4527 1258Q4527 1224 4527 1189.5Q4527 1155 4527 1120.5Q4527 1086 4527 1052Q4527 995 4496.5 964.5Q4466 934 4403 934Q4340 934 4309.5 964.5Q4279 995 4279 1052Q4279 1103 4279 1155Q4279 1207 4279 1258Q4279 1315 4309.5 1345.5Q4340 1376 4403 1376ZM4403 648Q4466 648 4496.5 617.5Q4527 587 4527 530Q4527 483 4527 435.5Q4527 388 4527 342Q4527 285 4496.5 254.5Q4466 224 4403 224Q4340 224 4309.5 254.5Q4279 285 4279 342Q4279 365 4279 388.5Q4279 412 4279 436Q4279 460 4279 483.5Q4279 507 4279 530Q4279 587 4309.5 617.5Q4340 648 4403 648ZM5420 1620Q5221 1620 5112 1515.5Q5003 1411 4998 1218Q4995 1083 4994 941Q4993 799 4994 657Q4995 515 4998 380Q5003 186 5112 83Q5221 -20 5420 -20Q5617 -20 5725.5 83Q5834 186 5840 380Q5844 482 5846 588Q5848 694 5848 800.5Q5848 907 5846 1012Q5844 1117 5840 1218Q5834 1411 5725.5 1515.5Q5617 1620 5420 1620ZM5420 1376Q5534 1376 5540 1274Q5547 1121 5549.5 960Q5552 799 5549.5 638Q5547 477 5540 324Q5537 224 5420 224Q5301 224 5298 324Q5294 439 5291.5 558.5Q5289 678 5289 799Q5289 920 5291.5 1039.5Q5294 1159 5298 1274Q5301 1376 5420 1376Z"/></svg></button><button id="lang" aria-label="Language"><span data-l="it">IT</span><span data-l="en">EN</span></button></div>
+    <nav id="tabs" aria-label="Menu"></nav>
+  </header>
+  <main id="sc"></main>
+  <button id="demo"><i></i><span>Demo</span></button>
+  <div id="veil"></div>
+  <div id="sheet"></div>
+  <div id="gate">
+    <div class="gwm"></div>
+    <div class="gst"></div>
+    <div class="gmid">
+      <div class="lbl">Scegli la lingua · Choose your language</div>
+      <button class="gbtn" data-lang="it"><span>Italiano</span><i>→</i></button>
+      <button class="gbtn" data-lang="en"><span>English</span><i>→</i></button>
+      <div class="hand" style="font-size:9cqw;margin-top:6cqw">Take it slow.</div>
+    </div>
+    <div class="lbl gfoot">NoLo80 · Milano</div>
+  </div>
+</div>
+<script>
+const STAMP=`<svg class="i st" xmlns="http://www.w3.org/2000/svg" viewBox="-8.8 -8.8 2017.6 2017.6" role="img" aria-label="NoLo80"><path fill="currentColor" fill-rule="evenodd" d="M30,1000a970,970 0 1,0 1940,0a970,970 0 1,0 -1940,0ZM113,1000a887,887 0 1,0 1774,0a887,887 0 1,0 -1774,0ZM127,1000a873,873 0 1,0 1746,0a873,873 0 1,0 -1746,0ZM380,1000a620,620 0 1,0 1240,0a620,620 0 1,0 -1240,0ZM271.3 867 174.4 844.9 181.9 812.1Q184.4 801 189.9 794.7Q195.3 788.4 202.8 786.4Q210.2 784.5 218.8 786.4Q227.4 788.4 233.2 793.4Q239.1 798.4 241.2 806.4Q243.4 814.5 240.9 825.6L236.7 843.7L274.7 852.4ZM223.6 840.7 227.6 823.3Q229.7 813.8 226.3 808.5Q222.8 803.1 215.4 801.4Q208 799.7 202.5 803.1Q197 806.4 194.9 815.8L190.9 833.2ZM307 738.5 215.6 699.5 228.4 669.6Q232.9 658.9 239.6 653.4Q246.2 648 253.9 647.2Q261.6 646.4 269.4 649.7Q278.3 653.5 283.2 661Q288.2 668.4 287.3 679L333.7 676.1L326.8 692.2L283.2 694.2L276.7 709.2L312.9 724.7ZM264.2 703.9 270.7 688.6Q274.8 679.2 272.4 673Q270.1 666.9 263.3 664Q256.4 661 250.5 663.6Q244.5 666.1 240.4 675.8L233.9 690.9ZM383.8 593.3Q377.2 603.3 367.1 607.3Q357.1 611.2 344.9 608.7Q332.7 606.3 319.4 597.5Q306.2 588.8 299.1 578.5Q292.1 568.3 291.8 557.5Q291.4 546.7 298 536.6Q304.8 526.4 314.8 522.6Q324.8 518.8 337 521.2Q349.2 523.6 362.5 532.4Q375.7 541.1 382.7 551.4Q389.8 561.6 390.2 572.4Q390.6 583.1 383.8 593.3ZM372 585.5Q377.9 576.6 373.5 565.8Q369.1 555.1 354 545.2Q339 535.2 327.4 535.4Q315.8 535.6 309.9 544.5Q303.9 553.5 308.4 564.1Q312.8 574.8 327.9 584.7Q342.9 594.7 354.5 594.6Q366 594.5 372 585.5ZM467.1 489.1Q459.8 496.7 451.6 499.7Q443.4 502.8 435.1 501.1Q426.9 499.4 419.7 492.7L430.7 481.3Q436.3 486.3 443.6 486.4Q450.9 486.4 457.2 479.9Q463 473.8 463.4 467.7Q463.8 461.6 459.3 457.3Q455.5 453.7 451.1 453.3Q446.7 452.9 440.6 455.2Q434.6 457.5 426.1 462.1Q414.7 468.3 405.6 467.6Q396.5 467 389.1 459.9Q380.5 451.7 381.2 440.6Q381.8 429.4 392.2 418.6Q402.2 408.2 413.6 407Q425.1 405.7 434.8 414.7L423.8 426.3Q421.2 423.8 417.4 422.9Q413.6 422.1 409.5 423.2Q405.3 424.4 401.6 428.3Q396.9 433 396.2 438.6Q395.4 444.2 399.5 448.1Q404.6 452.9 411.2 451.6Q417.9 450.3 429.5 444.1Q436.7 440.2 443.5 438.4Q450.3 436.5 456.8 437.9Q463.2 439.2 469.5 445.2Q475.2 450.7 477.2 458.1Q479.1 465.4 476.7 473.4Q474.3 481.5 467.1 489.1ZM566.8 402.1Q558.3 408.3 549.7 409.8Q541.1 411.4 533.3 408.2Q525.5 405.1 519.6 397.3L532.5 387.9Q537 393.9 544.2 395.3Q551.4 396.6 558.8 391.3Q565.6 386.4 567.1 380.5Q568.6 374.5 564.9 369.5Q561.8 365.2 557.5 364Q553.2 362.9 546.9 364Q540.6 365.2 531.3 368.2Q519 372.3 510.2 370Q501.3 367.8 495.3 359.5Q488.4 349.9 491 339.1Q493.7 328.2 505.7 319.4Q517.4 310.9 528.9 311.8Q540.5 312.6 548.4 323.2L535.5 332.6Q533.4 329.7 529.8 328.2Q526.2 326.7 522 327.1Q517.7 327.4 513.3 330.6Q507.8 334.4 506.1 339.8Q504.4 345.2 507.7 349.8Q511.8 355.4 518.6 355.3Q525.4 355.2 537.9 351.2Q545.7 348.7 552.7 348Q559.8 347.4 565.9 349.9Q572 352.4 577.1 359.4Q581.7 365.8 582.3 373.4Q582.9 381 579.1 388.5Q575.3 395.9 566.8 402.1ZM652.7 345.9 646.9 333.9 666.4 324.5 634.8 259 615.6 268.3 609.8 256.2 661.8 231.2 667.6 243.2 648.4 252.5 679.9 318 699.4 308.6 705.2 320.7ZM768 296.4 741.5 200.6 756.8 196.3 788.6 234.1 796.5 185.4 811.9 181.1 838.3 277 824.5 280.8 805.7 212.6 799.5 251.1 788 254.3 763 224.5 781.8 292.6ZM895.2 266.4 915.8 164.8 933.7 163.2 972.1 259.5 955.9 261 947.1 237.8 916 240.6 911.5 265ZM926.2 185.2 918.3 228.3 942.6 226.1 927.1 185.2ZM1167.3 278.5 1193.7 182.7 1255.2 199.7 1251.5 213.2 1204.5 200.2 1196.4 229.5 1235.9 240.4 1232.3 253.1 1192.9 242.3 1181.8 282.5ZM1292.9 319.7 1336.1 230.2 1393.2 257.7 1387.4 269.9 1343.8 248.9 1331.2 275 1371 294.1 1365.2 306.1 1325.4 287 1312.3 314.1 1356 335.1 1350.1 347.3ZM1409.1 382.5 1467.5 302.1 1493.8 321.2Q1503.3 328.1 1507.1 335.8Q1510.9 343.5 1510 351.1Q1509 358.8 1504 365.7Q1498.4 373.5 1490 376.6Q1481.7 379.8 1471.5 376.6L1464 422.4L1449.9 412.2L1457.6 369.2L1444.4 359.6L1421.3 391.4ZM1452.4 348.5 1465.9 358.3Q1474.1 364.3 1480.7 363.4Q1487.2 362.6 1491.5 356.6Q1495.9 350.5 1494.8 344.1Q1493.6 337.8 1485.1 331.6L1471.8 321.9ZM1509.6 462.2 1581.5 393.5 1592.5 405 1574.3 450.9 1620.9 434.8 1631.9 446.3 1560.1 515 1550.2 504.6 1601.3 455.8 1564.4 468.6 1556.2 460 1570.6 423.8 1519.6 472.6ZM1596.3 560.1 1695.6 530.1 1705.5 545 1638.9 624.6 1629.9 610.9 1646.1 592.2 1628.9 566.2 1605.3 573.7ZM1682.5 549 1640.8 562.4 1654.3 582.7 1683 549.7ZM1677.5 702.2 1756.5 668.5 1746 643.9 1758.4 638.6 1785.3 701.6 1772.9 706.9 1762.4 682.3 1683.4 716.1ZM1712.9 797.7 1816.4 804.5 1820.3 821.9 1730 873 1726.4 857.1 1748.2 845.3 1741.2 814.8 1716.5 813.6ZM1797.5 817.5 1753.8 815.4 1759.2 839.2 1797.7 818.4ZM1763.3 1103.4Q1764 1098 1767.2 1094Q1770.4 1090 1775.1 1088Q1779.8 1086 1785.2 1086.7Q1790.5 1087.5 1794.5 1090.6Q1798.5 1093.8 1800.5 1098.6Q1802.6 1103.3 1801.8 1108.6Q1801.1 1114 1797.9 1118Q1794.7 1122 1790 1124Q1785.3 1126 1779.9 1125.3Q1774.6 1124.6 1770.6 1121.4Q1766.6 1118.2 1764.6 1113.5Q1762.6 1108.7 1763.3 1103.4ZM1668.4 1319.5 1755.9 1366.6 1748.9 1379.6 1665.1 1381.8 1729.2 1416.3 1722.4 1428.9 1634.9 1381.8 1641.9 1368.8 1725.7 1366.7 1661.6 1332.2ZM1577.2 1460.3Q1584.7 1450.9 1595.1 1447.9Q1605.5 1444.9 1617.4 1448.4Q1629.3 1451.9 1641.8 1461.8Q1654.2 1471.8 1660.3 1482.6Q1666.3 1493.4 1665.7 1504.2Q1665.1 1515 1657.6 1524.4Q1650 1534 1639.7 1536.9Q1629.3 1539.8 1617.4 1536.3Q1605.5 1532.8 1593.1 1522.9Q1580.6 1513 1574.6 1502.1Q1568.5 1491.3 1569 1480.6Q1569.6 1469.9 1577.2 1460.3ZM1588.3 1469.2Q1581.7 1477.5 1585.1 1488.6Q1588.5 1499.7 1602.6 1510.9Q1616.7 1522.2 1628.3 1523Q1639.9 1523.9 1646.5 1515.6Q1653.2 1507.1 1649.8 1496.1Q1646.3 1485.1 1632.2 1473.8Q1618.1 1462.6 1606.6 1461.7Q1595.1 1460.7 1588.3 1469.2ZM1510.3 1536.8 1575.7 1611.7 1564.4 1621.6 1507.8 1556.9 1470.9 1589.1 1462.1 1578.9ZM1378.7 1633.8Q1389 1627.6 1399.8 1628.4Q1410.6 1629.3 1420.5 1636.8Q1430.4 1644.2 1438.6 1657.9Q1446.7 1671.5 1448.6 1683.8Q1450.5 1696.1 1446.1 1706Q1441.8 1715.9 1431.4 1722Q1420.9 1728.3 1410.2 1727.4Q1399.5 1726.5 1389.6 1719.1Q1379.7 1711.6 1371.5 1697.9Q1363.4 1684.3 1361.5 1672Q1359.6 1659.7 1363.9 1649.9Q1368.2 1640.1 1378.7 1633.8ZM1386 1646Q1376.8 1651.4 1376.1 1663Q1375.4 1674.6 1384.7 1690.1Q1393.9 1705.6 1404.5 1710.4Q1415 1715.3 1424.1 1709.9Q1433.4 1704.3 1434 1692.8Q1434.6 1681.2 1425.4 1665.8Q1416.1 1650.3 1405.7 1645.4Q1395.2 1640.4 1386 1646ZM1137.5 1757.9Q1142.8 1756.9 1147.6 1758.7Q1152.4 1760.5 1155.8 1764.4Q1159.2 1768.2 1160.1 1773.5Q1161.1 1778.8 1159.3 1783.6Q1157.5 1788.4 1153.7 1791.8Q1149.8 1795.2 1144.5 1796.2Q1139.2 1797.1 1134.4 1795.3Q1129.6 1793.5 1126.2 1789.7Q1122.8 1785.8 1121.9 1780.5Q1120.9 1775.2 1122.7 1770.4Q1124.5 1765.6 1128.4 1762.2Q1132.2 1758.8 1137.5 1757.9ZM903.8 1734.6 886 1832.4 870.4 1829.6 858.1 1781.8 829.9 1822.2 814.2 1819.4 832 1721.6 846.1 1724.2 833.4 1793.7 855.7 1761.7 867.4 1763.8 877.1 1801.5 889.7 1732.1ZM767.2 1703 762.5 1715.5 742.3 1708 716.8 1776 736.7 1783.5 732 1796 678.1 1775.7 682.8 1763.2 702.7 1770.7 728.2 1702.7 708 1695.1 712.7 1682.6ZM647.2 1651.2 596.2 1736.5 583.2 1728.8 627.3 1655.1 585.3 1629.9 592.2 1618.4ZM542.2 1582.7 454.5 1638 441 1626.2 484 1531.9 496.3 1542.6 485.7 1565 509.2 1585.5 529.9 1571.9ZM462.1 1616.4 498.7 1592.4 480.3 1576.3 461.4 1615.8ZM443.5 1489 365.8 1551 356.6 1539.5 387.6 1461.5 330.6 1506.9 321.7 1495.7 399.4 1433.7 408.6 1445.3 377.6 1523.2 434.5 1477.8ZM349.9 1349.9Q355.6 1360.5 354.2 1371.2Q352.9 1381.9 345 1391.5Q337.1 1401.1 323.1 1408.6Q309.1 1416.1 296.7 1417.5Q284.4 1418.8 274.7 1414Q265 1409.2 259.3 1398.6Q253.5 1387.8 254.9 1377.2Q256.3 1366.5 264.2 1356.9Q272.1 1347.4 286.1 1339.8Q300.1 1332.3 312.4 1331Q324.8 1329.6 334.4 1334.4Q344.1 1339.1 349.9 1349.9ZM337.4 1356.6Q332.3 1347.2 320.8 1346Q309.2 1344.8 293.4 1353.3Q277.5 1361.9 272.1 1372.2Q266.8 1382.5 271.8 1391.8Q276.9 1401.3 288.4 1402.5Q300 1403.6 315.8 1395.1Q331.7 1386.6 337.1 1376.3Q342.5 1366.1 337.4 1356.6ZM236.7 1103.4Q237.4 1108.7 235.4 1113.5Q233.4 1118.2 229.4 1121.4Q225.4 1124.6 220.1 1125.3Q214.7 1126 210 1124Q205.3 1122 202.1 1118Q198.9 1114 198.2 1108.6Q197.4 1103.3 199.5 1098.6Q201.5 1093.8 205.5 1090.6Q209.5 1087.5 214.8 1086.7Q220.2 1086 224.9 1088Q229.6 1090 232.8 1094Q236 1098 236.7 1103.4ZM458.9 1248V752H593.4L630.6 910.1L664.7 1166.2H680.8L663.5 964.7L656 752H745.9V1248H604.6L567.4 1085.6L541.9 833.2H524.6L540.7 1057.7L548.8 1248ZM851 935.1Q831.9 935.1 820.5 929.9Q809.1 924.7 803.8 913.2Q798.4 901.7 797.4 882.8Q797.2 878.4 797.1 870.9Q796.9 863.4 796.9 854.8Q796.9 846.2 797 838.4Q797.1 830.6 797.4 825.8Q798.4 807.2 803.7 795.7Q809 784.2 820.4 779Q831.8 773.7 851 773.7Q870.4 773.7 881.7 779Q892.9 784.4 898.2 795.8Q903.4 807.3 904.4 825.8Q904.7 830.2 904.8 837.8Q904.9 845.3 904.9 853.9Q904.9 862.5 904.8 870.2Q904.7 877.9 904.4 882.8Q903.4 901.4 898.2 912.9Q892.9 924.5 881.7 929.8Q870.4 935.1 851 935.1ZM851 906Q858.7 906 862 902.5Q865.2 899.1 865.3 892.7Q865.6 883.7 865.8 874Q866 864.3 866 854.3Q866 844.3 865.8 834.6Q865.6 824.9 865.3 815.9Q865.2 809.6 862 806.2Q858.7 802.9 851 802.9Q843.6 802.9 840.1 806.2Q836.7 809.6 836.4 815.9Q836.2 824.9 836 834.6Q835.9 844.4 835.9 854.4Q835.9 864.3 836 874.1Q836.2 883.8 836.4 892.7Q836.7 899.1 840.1 902.5Q843.6 906 851 906ZM788.4,952.2H913.4V975.8H788.4ZM1096.3 1254.2Q1029 1254.2 998.3 1225.4Q967.6 1196.5 964.8 1129.6Q964.5 1122.5 964.7 1115.5Q964.8 1108.5 965.2 1101.7Q965.5 1094.9 966.1 1088Q969.5 1053.9 982.4 1034.1Q995.2 1014.3 1020.6 1003.1V989.5Q1003.6 983 990.3 968.2Q976.9 953.5 972.3 931.2Q970.7 923.7 969.7 912Q968.6 900.2 968.1 888.7Q967.6 877.2 967.9 870.4Q970.7 803.5 1000.5 774.6Q1030.3 745.8 1096.3 745.8Q1162.3 745.8 1191.9 774.6Q1221.5 803.5 1224.6 870.4Q1224.9 877.2 1224.5 888.7Q1224 900.2 1222.9 912Q1221.8 923.7 1220.3 931.2Q1215.6 953.5 1202.5 968.2Q1189.3 983 1171.9 989.5V1003.7Q1194.9 1014.9 1208.7 1034.7Q1222.5 1054.6 1226.5 1088Q1228 1098.3 1228.2 1108.5Q1228.3 1118.7 1227.7 1129.6Q1224.9 1196.5 1194.4 1225.4Q1163.9 1254.2 1096.3 1254.2ZM1096.3 1178.6Q1115.8 1178.6 1125.3 1169.1Q1134.7 1159.7 1134.7 1142Q1134.7 1131.4 1134.7 1120.7Q1134.7 1110 1134.7 1099.4Q1134.7 1088.7 1134.7 1078.1Q1134.7 1060.5 1125.3 1051Q1115.8 1041.5 1096.3 1041.5Q1076.8 1041.5 1067.3 1051Q1057.8 1060.5 1057.8 1078.1Q1057.8 1093.9 1057.8 1110.1Q1057.8 1126.2 1057.8 1142Q1057.8 1159.7 1067.3 1169.1Q1076.8 1178.6 1096.3 1178.6ZM1096.3 952.9Q1115.8 952.9 1125.3 943.4Q1134.7 934 1134.7 916.3Q1134.7 901.7 1134.7 887Q1134.7 872.3 1134.7 858Q1134.7 840.4 1125.3 830.9Q1115.8 821.4 1096.3 821.4Q1076.8 821.4 1067.3 830.9Q1057.8 840.4 1057.8 858Q1057.8 865.1 1057.8 872.4Q1057.8 879.7 1057.8 887.2Q1057.8 894.6 1057.8 901.9Q1057.8 909.2 1057.8 916.3Q1057.8 934 1067.3 943.4Q1076.8 952.9 1096.3 952.9ZM1408.5 1254.2Q1346.8 1254.2 1313 1221.8Q1279.2 1189.4 1277.6 1129.6Q1276.7 1087.7 1276.4 1043.7Q1276.1 999.7 1276.4 955.7Q1276.7 911.6 1277.6 869.8Q1279.2 809.7 1313 777.7Q1346.8 745.8 1408.5 745.8Q1469.5 745.8 1503.2 777.7Q1536.8 809.7 1538.7 869.8Q1539.9 901.4 1540.5 934.3Q1541.1 967.1 1541.1 1000.2Q1541.1 1033.2 1540.5 1065.7Q1539.9 1098.3 1538.7 1129.6Q1536.8 1189.4 1503.2 1221.8Q1469.5 1254.2 1408.5 1254.2ZM1408.5 1178.6Q1443.8 1178.6 1445.7 1146.9Q1447.8 1099.5 1448.6 1049.6Q1449.4 999.7 1448.6 949.8Q1447.8 899.9 1445.7 852.4Q1444.7 821.4 1408.5 821.4Q1371.6 821.4 1370.6 852.4Q1369.4 888.1 1368.6 925.1Q1367.8 962.2 1367.8 999.7Q1367.8 1037.2 1368.6 1074.2Q1369.4 1111.3 1370.6 1146.9Q1371.6 1178.6 1408.5 1178.6Z"/></svg>`;
+const MENU_URL='https://marcotattolocsa-sudo.github.io/nolo80-menu/';
+const AIRBNB='https://www.airbnb.it/rooms/733426639744407675';
+const BOOKING='https://www.booking.com/Share-XSzHPu';
+const WA={giovanna:'393735107742',francesco:'393890928048'};
+const THEME={verde:['#EFEBD9','#063A29'],avorio:['#063A29','#EFEBD9'],sabbia:['#05080C','#EFD8B1'],rosa:['#063A29','#EBA493'],nero:['#EFEBD9','#05080C'],foresta:['#EFEBD9','#20613E']};
+const MAP=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+const D={
+it:{
+ tabs:['Oggi','Check-in','Casa','Quartiere','Chef','Recensione'],
+ demo:'Demo',dtitle:['Solo per la','demo'],dwhen:'A che punto è l\'ospite',dstages:['Appena prenotato','Il giorno prima','In casa','Dopo il check-out'],
+ dsrc:'Ha prenotato su',dsrcs:['Airbnb','Booking','Sito diretto'],dnote:'Dati di esempio: niente viene inviato né salvato. Le parti segnate "da inserire" aspettano i vostri contenuti.',dreset:'Azzera la demo',
+ hello:n=>`Ciao ${n}`,
+ st:[{a:'Grazie',b:'della prenotazione',s:'Mancano pochi passi per arrivare senza pensieri.',cta:'Fai il check-in online',to:1,p:'Ci servono i documenti e l\'orario di arrivo. Due minuti, dal telefono.'},
+     {a:'Domani',b:'ci vediamo',s:'Ti basta dirci a che ora arrivi e caricare i documenti.',cta:'Completa il check-in',to:1,p:'Così quando arrivate è tutto pronto.'},
+     {a:'Benvenuti',b:'a NoLo80',s:'Qui trovate le regole della casa, i contatti e i posti da non perdere.',cta:'Come funziona la casa',to:2,p:'Poche cose da sapere, e Giovanna e Francesco sono a un messaggio di distanza.'},
+     {a:'Grazie',b:'per il soggiorno',s:'Ci aiuta molto sapere com\'è andata.',cta:'Racconta com\'è andata',to:5,p:'Basta qualche riga, dove hai prenotato.'}],
+ now:'Adesso',done:'fatto',ciDone:{p:'Check-in fatto, grazie! Intanto scopri il quartiere.',cta:'Scopri il quartiere',to:3},
+ ckl:['Check-in online','Regole della casa','Il quartiere','Com\'è andata'],
+ teaseT:'Una cena con lo chef',teaseS:'Francesco cucina a casa vostra. Da 27 € a persona.',teaseGo:'Scopri',
+ help:'Serve qualcosa?',wa:n=>`Scrivi a ${n}`,
+ ciL:'Prima di arrivare',ci1:'Check-in',ci2:'online',ciS:'Due minuti, dal telefono.',
+ fName:'Nome e cognome',fNameP:'Come sulla carta d\'identità',fEmail:'Email',fPhone:'Telefono (WhatsApp)',fTime:'Orario di arrivo',fGuests:'Ospiti',fDocs:'Documenti',
+ docN:i=>`Ospite ${i}`,docUp:'Carica',docNote:'Serve per la registrazione degli ospiti prevista dalla legge. In questa demo i file non vengono caricati.',
+ cPriv:'Ho letto l\'informativa privacy',cPrivTodo:'link da inserire',cMkt:'Voglio ricevere novità e inviti da NoLo80 (facoltativo)',
+ send:'Invia il check-in',errPriv:'Per continuare serve il consenso privacy',errName:'Scrivi nome e email',
+ okT:'Fatto!',okS:'Ecco cosa avremmo salvato:',sum:['Nome','Email','Telefono','Arrivo','Ospiti','Documenti','Novità'],yes:'Sì',no:'No',
+ nextArea:'Scopri il quartiere',notGiven:'—',
+ caL:'Come funziona',ca1:'La casa',ca2:'in breve',
+ caC:[['Wi-Fi','Il modem FASTWEB deve restare sempre acceso e collegato.','Nome della rete e password'],
+      ['Solo ospiti registrati','L\'accesso è consentito esclusivamente agli ospiti registrati. L\'area esterna è videosorvegliata, solo per sicurezza e controllo degli accessi.'],
+      ['Se qualcosa non va','Scrivi subito a Giovanna o a Francesco: risolviamo insieme.']],
+ caTodo:[['Come si entra','Istruzioni con foto'],['Check-out','Orario e cosa fare']],
+ todo:'da inserire',rules:'Ho capito le regole',rulesOk:'Regole lette',
+ arL:'Il quartiere',ar1:'Intorno',ar2:'a casa',arS:'Il parco è davanti a casa. Il resto è a pochi passi.',
+ way:'Come arrivare',wayT:'Metro Loreto e Pasteur, bus 56.',
+ places:[
+  {n:'Parco Trotter',t:'Davanti a casa',hot:1,p:'Circa 120.000 m² di verde, con ingressi da via Giacosa e da via Padova. Nato come scuola all\'aperto, oggi è il parco del quartiere.',q:'Parco Trotter Milano'},
+  {n:'Naviglio Martesana',t:'Acqua',p:'L\'alzaia lungo il canale: per correre, pedalare o camminare.',q:'Naviglio Martesana Milano'},
+  {n:'Via Pontano',t:'Street art',p:'I murales lungo la ferrovia, tra viale Monza e via Padova. Cambiano nel tempo.',q:'Via Pontano Milano'},
+  {n:'Piazza Spoleto–Venini',t:'Ritrovo',p:'Un ex incrocio trasformato in piazza: il punto di ritrovo di NoLo.',q:'Piazza Spoleto Venini Milano'},
+  {n:'Via Padova',t:'Quartiere',p:'La via più multietnica di Milano: botteghe, cucine del mondo, vita di strada.',q:'Via Padova Milano'}],
+ eat:'Dove mangiamo noi',eatP:'I posti scelti da Giovanna e Francesco.',openMap:'Apri nella mappa',
+ bridgeT:'Stasera si mangia in casa?',bridgeS:'Una cena privata con lo chef Francesco.',bridgeGo:'Scopri',
+ chL:'Una serata speciale',ch1:'Cena con',ch2:'lo chef',
+ chP:'<b>Chef privato, servizio al tavolo e presentazione di ogni piatto.</b> Acqua, vino regionale, dolce a scelta e caffè inclusi. Massimo 6 ospiti, solo su prenotazione.',
+ chMenu:'Scegli il menu',chMenus:[['Puglia','27 €'],['Lombardia','30 €'],['Lazio','28 €'],['Campania','28 €']],chNames:['Puglia Secolare','Milano Segreta','Classico Romano','Napoli Lenta'],chPer:'a persona',
+ chG:'Ospiti',chFire:'Camino acceso',chFireP:'+ 20 €',chCta:'Scrivici su WhatsApp',chLink:'Guarda il menu completo',
+ chMsg:(m,n,f)=>`Ciao! Vorrei prenotare la cena NoLo80${m?` con il menu ${m}`:''} per ${n} ${n===1?'persona':'persone'}${f?', con il camino acceso':''}. Quali date avete disponibili?`,
+ rvL:'Dopo il soggiorno',rv1:'Com\'è',rv2:'andata?',rvS:'Una recensione onesta ci aiuta a migliorare e aiuta chi sta scegliendo dove dormire.',
+ rvWhere:'Dove hai prenotato?',rvSrc:['Airbnb','Booking','Sito diretto'],
+ rvGo:['Scrivi su Airbnb','Scrivi su Booking','Scrivi su Google'],rvNote:['Airbnb ti manda anche la richiesta dopo il check-out: da qui apri la pagina dell\'alloggio.','Booking ti manda anche la richiesta per email: da qui apri la pagina dell\'alloggio.','Il link alla scheda Google è da inserire quando sarà pronta.'],
+ rvHelp:'Se non sai da dove partire',rvQ:['Cosa ti è piaciuto di più?','Cosa possiamo fare meglio?','Lo consiglieresti a chi sta arrivando a NoLo?'],
+ rvPriv:'Vuoi dirci qualcosa in privato?',rvPrivP:'Scrivici qui: lo leggiamo Giovanna e Francesco. È facoltativo e non sostituisce la recensione.',rvSend:'Invia a noi',rvThx:'Grazie, lo leggiamo subito.',
+ rvFine:'Non offriamo sconti o regali in cambio di recensioni. Scrivi quello che pensi davvero.',
+ back:'Torna a trovarci',backS:'Scrivici su WhatsApp quando vuoi tornare a NoLo.',backGo:'Scrivi a Giovanna'
+},
+en:{
+ tabs:['Today','Check-in','House','Area','Chef','Review'],
+ demo:'Demo',dtitle:['Demo','only'],dwhen:'Where the guest is',dstages:['Just booked','Day before','At the flat','After check-out'],
+ dsrc:'Booked on',dsrcs:['Airbnb','Booking','Direct site'],dnote:'Sample data: nothing is sent or saved. Parts marked "to add" are waiting for your content.',dreset:'Reset the demo',
+ hello:n=>`Hi ${n}`,
+ st:[{a:'Thanks',b:'for booking',s:'A few steps and you can arrive with no worries.',cta:'Do the online check-in',to:1,p:'We need your documents and your arrival time. Two minutes, from your phone.'},
+     {a:'See you',b:'tomorrow',s:'Just tell us when you arrive and upload your documents.',cta:'Complete the check-in',to:1,p:'So everything is ready when you get here.'},
+     {a:'Welcome',b:'to NoLo80',s:'Here you will find the house rules, our contacts and the places not to miss.',cta:'How the house works',to:2,p:'A few things to know, and Giovanna and Francesco are one message away.'},
+     {a:'Thanks',b:'for staying',s:'It helps us a lot to know how it went.',cta:'Tell us how it went',to:5,p:'A few lines, on the platform where you booked.'}],
+ now:'Right now',done:'done',ciDone:{p:'Check-in done, thank you! Meanwhile, discover the area.',cta:'Discover the area',to:3},
+ ckl:['Online check-in','House rules','The neighbourhood','How it went'],
+ teaseT:'Dinner with the chef',teaseS:'Francesco cooks at your place. From €27 per person.',teaseGo:'Discover',
+ help:'Need anything?',wa:n=>`Message ${n}`,
+ ciL:'Before you arrive',ci1:'Online',ci2:'check-in',ciS:'Two minutes, from your phone.',
+ fName:'Full name',fNameP:'As on your ID',fEmail:'Email',fPhone:'Phone (WhatsApp)',fTime:'Arrival time',fGuests:'Guests',fDocs:'Documents',
+ docN:i=>`Guest ${i}`,docUp:'Upload',docNote:'Required by law to register guests. In this demo, files are not uploaded.',
+ cPriv:'I have read the privacy notice',cPrivTodo:'link to add',cMkt:'I\'d like to receive news and invitations from NoLo80 (optional)',
+ send:'Send the check-in',errPriv:'Privacy consent is needed to continue',errName:'Please add your name and email',
+ okT:'Done!',okS:'This is what we would have saved:',sum:['Name','Email','Phone','Arrival','Guests','Documents','News'],yes:'Yes',no:'No',
+ nextArea:'Discover the area',notGiven:'—',
+ caL:'How it works',ca1:'The house',ca2:'in brief',
+ caC:[['Wi-Fi','The FASTWEB router must stay powered on and connected at all times.','Network name and password'],
+      ['Registered guests only','Access is allowed to registered guests only. The outdoor area is under video surveillance, solely for security and access control.'],
+      ['If something is wrong','Message Giovanna or Francesco right away: we will sort it out together.']],
+ caTodo:[['How to get in','Step-by-step photos'],['Check-out','Time and what to do']],
+ todo:'to add',rules:'I understand the rules',rulesOk:'Rules read',
+ arL:'The area',ar1:'Around',ar2:'the flat',arS:'The park is right in front. The rest is a short walk away.',
+ way:'Getting here',wayT:'Metro Loreto and Pasteur, bus 56.',
+ places:[
+  {n:'Parco Trotter',t:'In front of us',hot:1,p:'About 120,000 m² of green, with entrances on via Giacosa and via Padova. It began as an open-air school and is now the neighbourhood park.',q:'Parco Trotter Milano'},
+  {n:'Naviglio Martesana',t:'Water',p:'The towpath along the canal: for running, cycling or walking.',q:'Naviglio Martesana Milano'},
+  {n:'Via Pontano',t:'Street art',p:'Murals along the railway, between viale Monza and via Padova. They change over time.',q:'Via Pontano Milano'},
+  {n:'Piazza Spoleto–Venini',t:'Hangout',p:'A former intersection turned into a square: NoLo\'s meeting point.',q:'Piazza Spoleto Venini Milano'},
+  {n:'Via Padova',t:'Neighbourhood',p:'Milan\'s most multicultural street: shops, world cuisines, street life.',q:'Via Padova Milano'}],
+ eat:'Where we eat',eatP:'The places chosen by Giovanna and Francesco.',openMap:'Open in maps',
+ bridgeT:'Dinner at home tonight?',bridgeS:'A private dinner with chef Francesco.',bridgeGo:'Discover',
+ chL:'A special evening',ch1:'Dinner with',ch2:'the chef',
+ chP:'<b>Private chef, table service and an introduction to each dish.</b> Water, regional wine, dessert of your choice and coffee included. Maximum 6 guests, by reservation only.',
+ chMenu:'Pick a menu',chMenus:[['Puglia','€27'],['Lombardy','€30'],['Lazio','€28'],['Campania','€28']],chNames:['Puglia Secolare','Milano Segreta','Classico Romano','Napoli Lenta'],chPer:'per person',
+ chG:'Guests',chFire:'Fireplace lit',chFireP:'+ €20',chCta:'Book on WhatsApp',chLink:'See the full menu',
+ chMsg:(m,n,f)=>`Hi! I'd like to book the NoLo80 private dinner${m?` with the ${m} menu`:''} for ${n} ${n===1?'guest':'guests'}${f?', with the fireplace lit':''}. Which dates are available?`,
+ rvL:'After your stay',rv1:'How was',rv2:'it?',rvS:'An honest review helps us improve and helps whoever is choosing where to stay.',
+ rvWhere:'Where did you book?',rvSrc:['Airbnb','Booking','Direct site'],
+ rvGo:['Review on Airbnb','Review on Booking','Review on Google'],rvNote:['Airbnb also sends you a request after check-out: from here you can open the listing page.','Booking also emails you a request: from here you can open the listing page.','The Google listing link will be added when it is ready.'],
+ rvHelp:'If you don\'t know where to start',rvQ:['What did you like most?','What could we do better?','Would you recommend it to someone coming to NoLo?'],
+ rvPriv:'Want to tell us something privately?',rvPrivP:'Write here: Giovanna and Francesco read it. It\'s optional and doesn\'t replace the review.',rvSend:'Send to us',rvThx:'Thank you, we\'ll read it right away.',
+ rvFine:'We don\'t offer discounts or gifts in exchange for reviews. Write what you really think.',
+ back:'Come back soon',backS:'Message us on WhatsApp whenever you want to return to NoLo.',backGo:'Message Giovanna'
+}};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+const S={lang:'it',stage:0,src:0,
+  ck:[false,false,false,false],
+  ci:{name:'',email:'',phone:'',time:'',guests:2,docs:{},mkt:false,priv:false,sent:false},
+  chef:{menu:-1,guests:2,fire:false},seen:{},rvSent:false};
+try{if((navigator.language||'it').slice(0,2)==='en')S.lang='en'}catch(e){}
+let cur=0,first=true,gated=true,ticking=false,themeKey='',pages=[];
+const sc=$('#sc');
+const ln=(t,i)=>`<span class="ln"><span class="rv" style="--i:${i}">${t}</span></span>`;
+const rv=(h,i,tag='div',cls='',st='')=>`<${tag} class="rv ${cls}" style="--i:${i};${st}">${h}</${tag}>`;
+const waLink=(who,text)=>`https://wa.me/${WA[who]}?text=${encodeURIComponent(text)}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=()=>D[S.lang];
+
+/* ---------- pages ---------- */
+function pgOggi(){
+  const T=L(),n=S.ci.name.trim().split(' ')[0]||'Anna';let st=T.st[S.stage];if(S.ck[0]&&S.stage<2)st=Object.assign({},st,T.ciDone);
+  const done=S.ck.filter(Boolean).length;
+  return `<div class="lbl rv" style="--i:0;opacity:.7">${T.hello(esc(n))} · ${T.dstages[S.stage]}</div>
+  <h1 class="h1" style="margin-top:3cqw">${ln(st.a,1)}${ln(`<span class="ac">${st.b}</span>`,2)}</h1>
+  <p class="sub rv" style="--i:3">${st.s}</p>
+  <div class="now card fill rv" style="--i:4;margin-top:6cqw"><div class="lbl" style="opacity:.75;margin-bottom:2cqw">${T.now}</div><p style="font:500 4.2cqw/1.3 var(--b);margin-bottom:4cqw">${st.p}</p>
+    <button class="btn" style="background:var(--bf);color:var(--bt)" data-go="${st.to}"><span>${st.cta}</span><i>→</i></button></div>
+  <div class="prog rv" style="--i:5">
+    <div class="ring"><svg viewBox="0 0 36 36"><circle class="rg" cx="18" cy="18" r="15.9"/><circle class="rp" id="rp" cx="18" cy="18" r="15.9" pathLength="100" style="--off:${100-done*25}"/></svg><b><span id="rn">${done}/4</span></b></div>
+    <div class="ckl" id="ckl">${T.ckl.map((x,i)=>`<div class="ck ${S.ck[i]?'on':''}"><i>✓</i><span>${x}</span></div>`).join('')}</div></div>
+  <button class="tease card rv" style="--i:6;margin-top:5cqw" data-go="4"><b>${T.teaseT}</b><span>${T.teaseS}</span><span class="lbl" style="margin-top:1cqw;color:var(--ac)">${T.teaseGo} →</span></button>
+  <div class="help rv" style="--i:7"><div class="lbl">${T.help}</div><div class="row">
+    <a class="pill" target="_blank" rel="noopener" href="${waLink('giovanna',S.lang==='it'?'Ciao Giovanna!':'Hi Giovanna!')}">${T.wa('Giovanna')}</a>
+    <a class="pill" target="_blank" rel="noopener" href="${waLink('francesco',S.lang==='it'?'Ciao Francesco!':'Hi Francesco!')}">${T.wa('Francesco')}</a></div></div>`;
+}
+function pgCheckin(){
+  const T=L(),c=S.ci;
+  const docs=Array.from({length:c.guests},(_,i)=>`<div class="doc ${c.docs[i]?'ok':''}"><span>${c.docs[i]?'✓ '+esc(c.docs[i]):T.docN(i+1)}</span><label class="lbl">${T.docUp}<input type="file" accept="image/*,application/pdf" data-doc="${i}"></label></div>`).join('');
+  const sum=[c.name||T.notGiven,c.email||T.notGiven,c.phone||T.notGiven,c.time||T.notGiven,c.guests,Object.keys(c.docs).length+'/'+c.guests,c.mkt?T.yes:T.no];
+  return `<div class="lbl rv" style="--i:0;opacity:.7">${T.ciL}</div>
+  <h1 class="h1">${ln(T.ci1,1)}${ln(`<span class="ac">${T.ci2}</span>`,2)}</h1>
+  <p class="sub rv" style="--i:3">${T.ciS}</p>
+  <div class="form rv" style="--i:4">
+   <div class="fld"><label>${T.fName}</label><input type="text" id="f-name" placeholder="${T.fNameP}" value="${esc(c.name)}" autocomplete="name"></div>
+   <div class="fld"><label>${T.fEmail}</label><input type="email" id="f-email" placeholder="nome@email.it" value="${esc(c.email)}" autocomplete="email"></div>
+   <div class="fld"><label>${T.fPhone}</label><input type="tel" id="f-phone" placeholder="+39 ..." value="${esc(c.phone)}" autocomplete="tel"></div>
+   <div class="fld"><label>${T.fTime}</label><input type="time" id="f-time" value="${esc(c.time)}"></div>
+   <div class="fld"><div class="row"><label style="margin:0">${T.fGuests}</label><div class="step"><button data-cg="-1" aria-label="-">−</button><b>${c.guests}</b><button data-cg="1" aria-label="+">+</button></div></div></div>
+   <div class="fld"><label>${T.fDocs}</label><div class="docs">${docs}</div><p class="note">${T.docNote}</p></div>
+   <button class="chk ${c.priv?'on':''}" data-chk="priv"><i>✓</i><span>${T.cPriv} <span class="todo">${T.cPrivTodo}</span></span></button>
+   <button class="chk ${c.mkt?'on':''}" data-chk="mkt"><i>✓</i><span>${T.cMkt}</span></button>
+   <div class="err" id="err"></div>
+   <button class="btn" id="send"><span>${T.send}</span><i>→</i></button></div>
+  <div class="done"><div class="big">✓</div><h1 class="h1" style="font-size:13cqw">${T.okT}</h1><p class="sub">${T.okS}</p>
+   <div class="sum">${T.sum.map((l,i)=>`<div><span>${l}</span><span>${esc(sum[i])}</span></div>`).join('')}</div>
+   <button class="btn" style="margin-top:6cqw" data-go="3"><span>${T.nextArea}</span><i>→</i></button></div>`;
+}
+function pgCasa(){
+  const T=L();
+  return `<div class="lbl rv" style="--i:0;opacity:.7">${T.caL}</div>
+  <h1 class="h1">${ln(T.ca1,1)}${ln(`<span class="ac">${T.ca2}</span>`,2)}</h1>
+  <div class="it-list">
+   ${T.caC.map((c,i)=>`<div class="card rv" style="--i:${3+i}"><h3>${c[0]}</h3><p>${c[1]}</p>${c[2]?`<p style="opacity:.75">${c[2]} <span class="todo">${T.todo}</span></p>`:''}${i===2?`<div class="row" style="margin-top:3cqw;gap:2.4cqw"><a class="pill" target="_blank" rel="noopener" href="${waLink('giovanna','')}">Giovanna</a><a class="pill" target="_blank" rel="noopener" href="${waLink('francesco','')}">Francesco</a></div>`:''}</div>`).join('')}
+   ${T.caTodo.map((c,i)=>`<div class="card dash rv" style="--i:${6+i}"><h3>${c[0]}</h3><p>${c[1]} <span class="todo">${T.todo}</span></p></div>`).join('')}
+  </div>
+  <button class="btn rv ${S.ck[1]?'on':''}" id="rules" style="--i:8"><span>${S.ck[1]?T.rulesOk:T.rules}</span><i>${S.ck[1]?'✓':'→'}</i></button>`;
+}
+function pgArea(){
+  const T=L();
+  return `<div class="lbl rv" style="--i:0;opacity:.7">${T.arL}</div>
+  <h1 class="h1">${ln(T.ar1,1)}${ln(`<span class="ac">${T.ar2}</span>`,2)}</h1>
+  <p class="sub rv" style="--i:3">${T.arS}</p>
+  <div class="way rv" style="--i:4"><div class="lbl">${T.way}</div>${T.wayT}</div>
+  <div class="plc rv" style="--i:5">${T.places.map((p,i)=>`<button class="pl ${S.seen[i]?'seen':''}" data-pl="${i}"><div class="hd"><span class="n">${p.n}</span><span class="tg ${p.hot?'hot':''}">${p.t}</span></div><div class="more"><div><p>${p.p}</p><a class="pill go" target="_blank" rel="noopener" href="${MAP(p.q)}">${T.openMap} →</a></div></div></button>`).join('')}
+   <div class="pl todo2"><div class="hd"><span class="n">${T.eat}</span><span class="tg">${T.todo}</span></div><p>${T.eatP}</p></div></div>
+  <button class="bridge card fill rv" style="--i:6;text-align:left" data-go="4"><div class="lbl" style="opacity:.75">${T.bridgeGo} →</div><div style="font:900 8cqw/.95 var(--d);text-transform:uppercase;margin-top:1.6cqw">${T.bridgeT}</div><div style="font:400 3.7cqw/1.35 var(--b);margin-top:1.6cqw">${T.bridgeS}</div></button>`;
+}
+function pgChef(){
+  const T=L(),c=S.chef,m=c.menu>=0?T.chNames[c.menu]:'';
+  const msg=T.chMsg(m,c.guests,c.fire);
+  return `<div class="lbl rv" style="--i:0;opacity:.7">${T.chL}</div>
+  <h1 class="h1">${ln(T.ch1,1)}${ln(`<span class="ac">${T.ch2}</span>`,2)}</h1>
+  <p class="ls rv" style="--i:3">${T.chP}</p>
+  <div class="sec rv" style="--i:4"><div class="lbl">${T.chMenu} · ${T.chPer}</div><div class="chips">${T.chMenus.map((x,i)=>`<button class="chip ${c.menu===i?'on':''}" data-cm="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>
+   <div class="rr"><span class="lbl" style="opacity:.75">${T.chG}</span><div class="step"><button data-chg="-1" aria-label="-">−</button><b>${c.guests}</b><button data-chg="1" aria-label="+">+</button></div></div>
+   <button class="chip wide ${c.fire?'on':''}" data-cf="1"><b>${T.chFire}</b><span>${T.chFireP}</span></button></div>
+  <a class="btn rv" style="--i:5" id="chgo" target="_blank" rel="noopener" href="${waLink('giovanna',msg)}"><span>${T.chCta}</span><i>→</i></a>
+  <a class="lk rv" style="--i:6" target="_blank" rel="noopener" href="${MENU_URL}">${T.chLink}</a>`;
+}
+function pgRev(){
+  const T=L(),s=S.src,link=[AIRBNB,BOOKING,'#'][s];
+  return `<div class="lbl rv" style="--i:0;opacity:.7">${T.rvL}</div>
+  <h1 class="h1">${ln(T.rv1,1)}${ln(`<span class="ac">${T.rv2}</span>`,2)}</h1>
+  <p class="sub rv" style="--i:3">${T.rvS}</p>
+  <div class="sec rv" style="--i:4"><div class="lbl">${T.rvWhere}</div><div class="srcs">${T.rvSrc.map((x,i)=>`<button class="pill ${s===i?'on':''}" data-src="${i}">${x}</button>`).join('')}</div>
+   <p class="note" style="margin-top:3cqw">${T.rvNote[s]}</p>
+   <a class="btn" id="rvgo" ${s<2?`target="_blank" rel="noopener" href="${link}"`:'style="opacity:.55"'}><span>${T.rvGo[s]}</span><i>→</i></a></div>
+  <div class="sec rv" style="--i:5"><div class="lbl">${T.rvHelp}</div><ul class="q">${T.rvQ.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="sec rv" style="--i:6"><div class="lbl">${T.rvPriv}</div><textarea id="priv" placeholder="…"></textarea><p class="note">${T.rvPrivP}</p>
+   <button class="btn ghost" id="privsend" style="margin-top:3cqw"><span>${T.rvSend}</span><i>→</i></button><div class="thx ${S.rvSent?'show':''}" id="thx">${T.rvThx}</div></div>
+  <p class="note rv" style="--i:7;margin-top:5cqw">${T.rvFine}</p>
+  <div class="sec rv" style="--i:8"><div class="lbl">${T.back}</div><p class="note" style="margin-top:0;font-size:3.6cqw">${T.backS}</p>
+   <a class="btn ghost" target="_blank" rel="noopener" href="${waLink('giovanna',S.lang==='it'?'Ciao Giovanna, vorrei tornare a trovarvi!':'Hi Giovanna, we would love to come back!')}"><span>${T.backGo}</span><i>→</i></a></div>`;
+}
+const PAGES=[['verde','oggi',pgOggi],['avorio','ci',pgCheckin],['sabbia','casa',pgCasa],['foresta','area',pgArea],['nero','chef',pgChef],['rosa','rev',pgRev]];
+
+function build(){
+  const T=L();
+  pages=PAGES;
+  sc.innerHTML=PAGES.map((p,i)=>`<section class="s theme-${p[0]} ${p[1]}" data-i="${i}">${p[2]()}</section>`).join('');
+  tabs();themeKey='';first=true;
+  $$('#lang span').forEach(s=>s.classList.toggle('on',s.dataset.l===S.lang));
+  document.documentElement.lang=S.lang;
+  sheet();syncCi();check();
+}
+function tabs(){
+  const T=L(),hot=[1,1,2,5][S.stage];
+  $('#tabs').innerHTML=T.tabs.map((x,i)=>`<button class="tab ${i===hot&&i!==cur?'hot':''}" data-go="${i}">${x}</button>`).join('');
+  $$('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.go===cur));
+}
+function rePage(i){const p=PAGES[i],el=$$('.s')[i];const keep=el.scrollTop;el.innerHTML=p[2]();el.scrollTop=keep;if(el.classList.contains('in'))el.querySelectorAll('.rv').forEach(x=>x.classList.add('x'));animRing()}
+function animRing(){const rp=$('#rp');if(rp){requestAnimationFrame(()=>{rp.style.strokeDashoffset=rp.style.getPropertyValue('--off')})}}
+function syncCi(){const el=$('.s.ci');if(el)el.classList.toggle('sent',S.ci.sent)}
+function refreshToday(){
+  const T=L(),done=S.ck.filter(Boolean).length;
+  const rp=$('#rp');if(rp){rp.style.setProperty('--off',100-done*25);rp.style.strokeDashoffset=100-done*25}
+  const rn=$('#rn');if(rn)rn.textContent=done+'/4';
+  $$('#ckl .ck').forEach((c,i)=>c.classList.toggle('on',S.ck[i]));
+}
+function mark(i){if(!S.ck[i]){S.ck[i]=true;refreshToday()}}
+
+/* ---------- demo sheet ---------- */
+function sheet(){
+  const T=L();
+  $('#sheet').innerHTML=`<h4>${T.dtitle[0]} <span>${T.dtitle[1]}</span></h4>
+  <div class="g"><div class="lbl">${T.dwhen}</div><div class="opts">${T.dstages.map((x,i)=>`<button class="pill ${S.stage===i?'on':''}" data-stage="${i}">${x}</button>`).join('')}</div></div>
+  <div class="g"><div class="lbl">${T.dsrc}</div><div class="opts">${T.dsrcs.map((x,i)=>`<button class="pill ${S.src===i?'on':''}" data-dsrc="${i}">${x}</button>`).join('')}</div></div>
+  <p class="nt">${T.dnote}</p><button class="rs" id="reset">${T.dreset}</button>`;
+  $('#demo span').textContent=T.demo;
+}
+function openSheet(o){$('#sheet').classList.toggle('open',o);$('#veil').classList.toggle('open',o)}
+
+/* ---------- where the reader is ---------- */
+function schedule(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const st=$('#stamp');if(st)st.style.transform=`rotate(${sc.scrollLeft*.25}deg)`;check()})}
+function applyTheme(k){if(k===themeKey)return;themeKey=k;const [fg,bg]=THEME[k];const a=$('#app');a.style.setProperty('--hfg',fg);a.style.setProperty('--bg0',bg);$('#tc').content=bg}
+function check(){
+  if(gated)return;
+  const W=sc.clientWidth,x=sc.scrollLeft,idx=Math.max(0,Math.min(pages.length-1,Math.round(x/W)));
+  $$('.s').forEach((s,i)=>{const d=Math.abs(x-i*W)/W;
+    if(d<.5){if(!s.classList.contains('in')){s.classList.add('in');if(i===0)animRing()}}
+    else if(d>=.98&&s.classList.contains('in')){s.classList.remove('in');s.scrollTop=0;if(i===0){const rp=$('#rp');if(rp)rp.style.strokeDashoffset=100}}});
+  applyTheme(pages[idx][0]);
+  $$('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.go===idx));
+  if(idx!==cur||first){first=false;cur=idx;tabs();const on=$('.tab.on');if(on){const t=$('#tabs');t.scrollTo({left:on.offsetLeft-(t.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}}
+}
+function go(i,instant){sc.scrollTo({left:i*sc.clientWidth,behavior:instant?'instant':'smooth'})}
+function burst(el){
+  const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),cols=['#EBA493','#EFEBD9','#EFD8B1','#20613E'];
+  for(let k=0;k<22;k++){const d=document.createElement('i');d.className='cf';d.style.left=(r.left-a.left+r.width/2)+'px';d.style.top=(r.top-a.top+r.height/2)+'px';
+    d.style.background=cols[k%4];const ang=Math.random()*6.28,dist=60+Math.random()*120;d.style.setProperty('--x',Math.cos(ang)*dist+'px');d.style.setProperty('--y',Math.sin(ang)*dist+'px');
+    $('#app').appendChild(d);setTimeout(()=>d.remove(),1700)}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='f-name')S.ci.name=t.value;if(t.id==='f-email')S.ci.email=t.value;if(t.id==='f-phone')S.ci.phone=t.value;if(t.id==='f-time')S.ci.time=t.value});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.doc!==undefined&&t.files&&t.files[0]){vib();S.ci.docs[+t.dataset.doc]=t.files[0].name;rePage(1)}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='demo'){vib();openSheet(true);return}
+  if(t.id==='veil'||e.target.id==='veil'){openSheet(false);return}
+  if(t.dataset.go!==undefined){vib();openSheet(false);go(+t.dataset.go);return}
+  if(t.id==='home'){vib();go(0);return}
+  if(t.id==='lang'){vib();sc.classList.add('swap');setTimeout(()=>{const keep=cur;S.lang=S.lang==='it'?'en':'it';build();go(keep,true);sc.classList.remove('swap');check()},230);return}
+  if(t.dataset.stage!==undefined){vib();S.stage=+t.dataset.stage;sheet();rePage(0);tabs();return}
+  if(t.dataset.dsrc!==undefined){vib();S.src=+t.dataset.dsrc;sheet();rePage(5);return}
+  if(t.id==='reset'){vib();Object.assign(S,{stage:0,src:0,ck:[false,false,false,false],ci:{name:'',email:'',phone:'',time:'',guests:2,docs:{},mkt:false,priv:false,sent:false},chef:{menu:-1,guests:2,fire:false},seen:{},rvSent:false});openSheet(false);const k=cur;build();go(k,true);return}
+  if(t.dataset.cg!==undefined){vib();S.ci.guests=Math.max(1,Math.min(6,S.ci.guests+ +t.dataset.cg));rePage(1);return}
+  if(t.dataset.chk){vib();S.ci[t.dataset.chk]=!S.ci[t.dataset.chk];t.classList.toggle('on',S.ci[t.dataset.chk]);return}
+  if(t.id==='send'){
+    const T=L();if(!S.ci.name.trim()||!S.ci.email.trim()){$('#err').textContent=T.errName;return}
+    if(!S.ci.priv){$('#err').textContent=T.errPriv;return}
+    vib();S.ci.sent=true;mark(0);rePage(1);rePage(0);syncCi();const big=$('.s.ci .big');if(big)burst(big);$('.s.ci').scrollTo({top:0,behavior:'smooth'});return}
+  if(t.id==='rules'){vib();mark(1);rePage(2);return}
+  if(t.dataset.pl!==undefined&&!e.target.closest('a')){vib();const i=+t.dataset.pl;S.seen[i]=true;mark(2);t.classList.toggle('open');return}
+  if(t.dataset.cm!==undefined){vib();const i=+t.dataset.cm;S.chef.menu=S.chef.menu===i?-1:i;rePage(4);return}
+  if(t.dataset.chg!==undefined){vib();S.chef.guests=Math.max(1,Math.min(6,S.chef.guests+ +t.dataset.chg));rePage(4);return}
+  if(t.dataset.cf){vib();S.chef.fire=!S.chef.fire;rePage(4);return}
+  if(t.dataset.src!==undefined){vib();S.src=+t.dataset.src;rePage(5);return}
+  if(t.id==='rvgo'){mark(3);return}
+  if(t.id==='privsend'){vib();S.rvSent=true;mark(3);$('#thx').classList.add('show');burst(t);return}
+});
+document.addEventListener('keydown',e=>{if(gated)return;if(e.key==='ArrowRight')go(Math.min(pages.length-1,cur+1));if(e.key==='ArrowLeft')go(Math.max(0,cur-1))});
+sc.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',()=>go(cur,true));
+$('#veil').addEventListener('click',()=>openSheet(false));
+
+if(location.search.includes('still'))document.documentElement.classList.add('still');
+$('#gate .gwm').innerHTML=$('#hd .wm').innerHTML;
+$('#gate .gst').innerHTML=STAMP;
+function enter(l){S.lang=l;gated=false;build();$('#gate').classList.add('out');setTimeout(()=>{check();$('#gate').style.display='none'},1000)}
+$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{vib();enter(b.dataset.lang)}));
+if(location.search.includes('lang=en'))S.lang='en';
+const qs=new URLSearchParams(location.search);if(qs.get('stage'))S.stage=+qs.get('stage');if(qs.get('src'))S.src=+qs.get('src');
+if(location.search.includes('skip')||location.search.includes('still')||location.hash){gated=false;$('#gate').style.display='none'}
+build();setTimeout(check,60);
+if(location.hash.startsWith('#p')){setTimeout(()=>{go(+location.hash.slice(2)||0,true);setTimeout(check,40)},50)}
+</script></body></html>
