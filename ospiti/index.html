@@ -277,16 +277,16 @@ it:{
  ciL:'Prima di arrivare',ci1:'Check-in',ci2:'online',ciS:'Due minuti, dal telefono.',
  fName:'Nome e cognome',fNameP:'Come sulla carta d\'identità',fEmail:'Email',fPhone:'Telefono (WhatsApp)',fTime:'Orario di arrivo',fGuests:'Ospiti',fDocs:'Documenti',
  docN:i=>`Ospite ${i}`,docUp:'Carica',docNote:'Serve per la registrazione degli ospiti prevista dalla legge. In questa demo i file non vengono caricati.',
- cPriv:'Ho letto l\'informativa privacy',cPrivTodo:'link da inserire',cMkt:'Voglio ricevere novità e inviti da NoLo80 (facoltativo)',
+ cPriv:'Ho letto l\'informativa privacy',cPrivTodo:'esempio',cMkt:'Voglio ricevere novità e inviti da NoLo80 (facoltativo)',
  send:'Invia il check-in',errPriv:'Per continuare serve il consenso privacy',errName:'Scrivi nome e email',
  okT:'Fatto!',okS:'Ecco cosa avremmo salvato:',sum:['Nome','Email','Telefono','Arrivo','Ospiti','Documenti','Novità'],yes:'Sì',no:'No',
  nextArea:'Scopri il quartiere',notGiven:'—',
  caL:'Come funziona',ca1:'La casa',ca2:'in breve',
- caC:[['Wi-Fi','Il modem FASTWEB deve restare sempre acceso e collegato.','Nome della rete e password'],
+ caC:[['Wi-Fi','Il modem FASTWEB deve restare sempre acceso e collegato.','Rete NOLO80-Ospiti · password benvenuti-a-nolo'],
       ['Solo ospiti registrati','L\'accesso è consentito esclusivamente agli ospiti registrati. L\'area esterna è videosorvegliata, solo per sicurezza e controllo degli accessi.'],
       ['Se qualcosa non va','Scrivi subito a Giovanna o a Francesco: risolviamo insieme.']],
- caTodo:[['Come si entra','Istruzioni con foto'],['Check-out','Orario e cosa fare']],
- todo:'da inserire',rules:'Ho capito le regole',rulesOk:'Regole lette',
+ caTodo:[['Come si entra','Suona al citofono N°80, sali le scale e apri con la chiave nella cassetta. Le foto ti guidano passo passo.'],['Check-out','Entro le 11: chiudi le finestre e lascia le chiavi sul tavolo.']],
+ todo:'esempio',rules:'Ho capito le regole',rulesOk:'Regole lette',
  arL:'Il quartiere',ar1:'Intorno',ar2:'a casa',arS:'Il parco è davanti a casa. Il resto è a pochi passi.',
  way:'Come arrivare',wayT:'Metro Loreto e Pasteur, bus 56.',
  places:[
@@ -295,7 +295,7 @@ it:{
   {n:'Via Pontano',t:'Street art',p:'I murales lungo la ferrovia, tra viale Monza e via Padova. Cambiano nel tempo.',q:'Via Pontano Milano'},
   {n:'Piazza Spoleto–Venini',t:'Ritrovo',p:'Un ex incrocio trasformato in piazza: il punto di ritrovo di NoLo.',q:'Piazza Spoleto Venini Milano'},
   {n:'Via Padova',t:'Quartiere',p:'La via più multietnica di Milano: botteghe, cucine del mondo, vita di strada.',q:'Via Padova Milano'}],
- eat:'Dove mangiamo noi',eatP:'I posti scelti da Giovanna e Francesco.',openMap:'Apri nella mappa',
+ eat:'Dove mangiamo noi',eatList:[['Colazione','Bar Esempio','Il caffè e il cornetto che consiglia Giovanna.'],['Cena','Trattoria Esempio','Il tavolo che sceglie Francesco quando non cucina.'],['Aperitivo','Enoteca Esempio','Per il bicchiere di fine giornata.']],openMap:'Apri nella mappa',
  bridgeT:'Stasera si mangia in casa?',bridgeS:'Una cena privata con lo chef Francesco.',bridgeGo:'Scopri',
  chL:'Una serata speciale',ch1:'Cena con',ch2:'lo chef',
  chP:'<b>Chef privato, servizio al tavolo e presentazione di ogni piatto.</b> Acqua, vino regionale, dolce a scelta e caffè inclusi. Massimo 6 ospiti, solo su prenotazione.',
@@ -304,7 +304,7 @@ it:{
  chMsg:(m,n,f)=>`Ciao! Vorrei prenotare la cena NoLo80${m?` con il menu ${m}`:''} per ${n} ${n===1?'persona':'persone'}${f?', con il camino acceso':''}. Quali date avete disponibili?`,
  rvL:'Dopo il soggiorno',rv1:'Com\'è',rv2:'andata?',rvS:'Una recensione onesta ci aiuta a migliorare e aiuta chi sta scegliendo dove dormire.',
  rvWhere:'Dove hai prenotato?',rvSrc:['Airbnb','Booking','Sito diretto'],
- rvGo:['Scrivi su Airbnb','Scrivi su Booking','Scrivi su Google'],rvNote:['Airbnb ti manda anche la richiesta dopo il check-out: da qui apri la pagina dell\'alloggio.','Booking ti manda anche la richiesta per email: da qui apri la pagina dell\'alloggio.','Il link alla scheda Google è da inserire quando sarà pronta.'],
+ rvGo:['Scrivi su Airbnb','Scrivi su Booking','Scrivi su Google'],rvNote:['Airbnb ti manda anche la richiesta dopo il check-out: da qui apri la pagina dell\'alloggio.','Booking ti manda anche la richiesta per email: da qui apri la pagina dell\'alloggio.','Esempio: qui andrà il link alla scheda Google dell\'alloggio.'],
  rvHelp:'Se non sai da dove partire',rvQ:['Cosa ti è piaciuto di più?','Cosa possiamo fare meglio?','Lo consiglieresti a chi sta arrivando a NoLo?'],
  rvPriv:'Vuoi dirci qualcosa in privato?',rvPrivP:'Scrivici qui: lo leggiamo Giovanna e Francesco. È facoltativo e non sostituisce la recensione.',rvSend:'Invia a noi',rvThx:'Grazie, lo leggiamo subito.',
  rvFine:'Non offriamo sconti o regali in cambio di recensioni. Scrivi quello che pensi davvero.',
@@ -326,16 +326,16 @@ en:{
  ciL:'Before you arrive',ci1:'Online',ci2:'check-in',ciS:'Two minutes, from your phone.',
  fName:'Full name',fNameP:'As on your ID',fEmail:'Email',fPhone:'Phone (WhatsApp)',fTime:'Arrival time',fGuests:'Guests',fDocs:'Documents',
  docN:i=>`Guest ${i}`,docUp:'Upload',docNote:'Required by law to register guests. In this demo, files are not uploaded.',
- cPriv:'I have read the privacy notice',cPrivTodo:'link to add',cMkt:'I\'d like to receive news and invitations from NoLo80 (optional)',
+ cPriv:'I have read the privacy notice',cPrivTodo:'example',cMkt:'I\'d like to receive news and invitations from NoLo80 (optional)',
  send:'Send the check-in',errPriv:'Privacy consent is needed to continue',errName:'Please add your name and email',
  okT:'Done!',okS:'This is what we would have saved:',sum:['Name','Email','Phone','Arrival','Guests','Documents','News'],yes:'Yes',no:'No',
  nextArea:'Discover the area',notGiven:'—',
  caL:'How it works',ca1:'The house',ca2:'in brief',
- caC:[['Wi-Fi','The FASTWEB router must stay powered on and connected at all times.','Network name and password'],
+ caC:[['Wi-Fi','The FASTWEB router must stay powered on and connected at all times.','Network NOLO80-Guests · password welcome-to-nolo'],
       ['Registered guests only','Access is allowed to registered guests only. The outdoor area is under video surveillance, solely for security and access control.'],
       ['If something is wrong','Message Giovanna or Francesco right away: we will sort it out together.']],
- caTodo:[['How to get in','Step-by-step photos'],['Check-out','Time and what to do']],
- todo:'to add',rules:'I understand the rules',rulesOk:'Rules read',
+ caTodo:[['How to get in','Ring bell N°80, go up the stairs and open with the key in the lockbox. Photos guide you step by step.'],['Check-out','By 11 am: close the windows and leave the keys on the table.']],
+ todo:'example',rules:'I understand the rules',rulesOk:'Rules read',
  arL:'The area',ar1:'Around',ar2:'the flat',arS:'The park is right in front. The rest is a short walk away.',
  way:'Getting here',wayT:'Metro Loreto and Pasteur, bus 56.',
  places:[
@@ -344,7 +344,7 @@ en:{
   {n:'Via Pontano',t:'Street art',p:'Murals along the railway, between viale Monza and via Padova. They change over time.',q:'Via Pontano Milano'},
   {n:'Piazza Spoleto–Venini',t:'Hangout',p:'A former intersection turned into a square: NoLo\'s meeting point.',q:'Piazza Spoleto Venini Milano'},
   {n:'Via Padova',t:'Neighbourhood',p:'Milan\'s most multicultural street: shops, world cuisines, street life.',q:'Via Padova Milano'}],
- eat:'Where we eat',eatP:'The places chosen by Giovanna and Francesco.',openMap:'Open in maps',
+ eat:'Where we eat',eatList:[['Breakfast','Example Café','The coffee and pastry Giovanna recommends.'],['Dinner','Example Trattoria','The table Francesco picks when he is not cooking.'],['Aperitivo','Example Wine Bar','For the glass at the end of the day.']],openMap:'Open in maps',
  bridgeT:'Dinner at home tonight?',bridgeS:'A private dinner with chef Francesco.',bridgeGo:'Discover',
  chL:'A special evening',ch1:'Dinner with',ch2:'the chef',
  chP:'<b>Private chef, table service and an introduction to each dish.</b> Water, regional wine, dessert of your choice and coffee included. Maximum 6 guests, by reservation only.',
@@ -353,7 +353,7 @@ en:{
  chMsg:(m,n,f)=>`Hi! I'd like to book the NoLo80 private dinner${m?` with the ${m} menu`:''} for ${n} ${n===1?'guest':'guests'}${f?', with the fireplace lit':''}. Which dates are available?`,
  rvL:'After your stay',rv1:'How was',rv2:'it?',rvS:'An honest review helps us improve and helps whoever is choosing where to stay.',
  rvWhere:'Where did you book?',rvSrc:['Airbnb','Booking','Direct site'],
- rvGo:['Review on Airbnb','Review on Booking','Review on Google'],rvNote:['Airbnb also sends you a request after check-out: from here you can open the listing page.','Booking also emails you a request: from here you can open the listing page.','The Google listing link will be added when it is ready.'],
+ rvGo:['Review on Airbnb','Review on Booking','Review on Google'],rvNote:['Airbnb also sends you a request after check-out: from here you can open the listing page.','Booking also emails you a request: from here you can open the listing page.','Example: the link to the Google listing will go here.'],
  rvHelp:'If you don\'t know where to start',rvQ:['What did you like most?','What could we do better?','Would you recommend it to someone coming to NoLo?'],
  rvPriv:'Want to tell us something privately?',rvPrivP:'Write here: Giovanna and Francesco read it. It\'s optional and doesn\'t replace the review.',rvSend:'Send to us',rvThx:'Thank you, we\'ll read it right away.',
  rvFine:'We don\'t offer discounts or gifts in exchange for reviews. Write what you really think.',
@@ -431,7 +431,8 @@ function pgArea(){
   <p class="sub rv" style="--i:3">${T.arS}</p>
   <div class="way rv" style="--i:4"><div class="lbl">${T.way}</div>${T.wayT}</div>
   <div class="plc rv" style="--i:5">${T.places.map((p,i)=>`<button class="pl ${S.seen[i]?'seen':''}" data-pl="${i}"><div class="hd"><span class="n">${p.n}</span><span class="tg ${p.hot?'hot':''}">${p.t}</span></div><div class="more"><div><p>${p.p}</p><a class="pill go" target="_blank" rel="noopener" href="${MAP(p.q)}">${T.openMap} →</a></div></div></button>`).join('')}
-   <div class="pl todo2"><div class="hd"><span class="n">${T.eat}</span><span class="tg">${T.todo}</span></div><p>${T.eatP}</p></div></div>
+   <div class="pl todo2"><div class="hd"><span class="n">${T.eat}</span><span class="tg">${T.todo}</span></div>
+     ${T.eatList.map(x=>`<p style="margin-top:2.6cqw"><span class="lbl" style="opacity:.7;display:block;margin-bottom:.8cqw">${x[0]}</span><b style="font-weight:600">${x[1]}</b> · ${x[2]}</p>`).join('')}</div></div>
   <button class="bridge card fill rv" style="--i:6;text-align:left" data-go="4"><div class="lbl" style="opacity:.75">${T.bridgeGo} →</div><div style="font:900 8cqw/.95 var(--d);text-transform:uppercase;margin-top:1.6cqw">${T.bridgeT}</div><div style="font:400 3.7cqw/1.35 var(--b);margin-top:1.6cqw">${T.bridgeS}</div></button>`;
 }
 function pgChef(){
@@ -447,13 +448,13 @@ function pgChef(){
   <a class="lk rv" style="--i:6" target="_blank" rel="noopener" href="${MENU_URL}">${T.chLink}</a>`;
 }
 function pgRev(){
-  const T=L(),s=S.src,link=[AIRBNB,BOOKING,'#'][s];
+  const T=L(),s=S.src,link=[AIRBNB,BOOKING,MAP('NoLo80 B&B Milano')][s];
   return `<div class="lbl rv" style="--i:0;opacity:.7">${T.rvL}</div>
   <h1 class="h1">${ln(T.rv1,1)}${ln(`<span class="ac">${T.rv2}</span>`,2)}</h1>
   <p class="sub rv" style="--i:3">${T.rvS}</p>
   <div class="sec rv" style="--i:4"><div class="lbl">${T.rvWhere}</div><div class="srcs">${T.rvSrc.map((x,i)=>`<button class="pill ${s===i?'on':''}" data-src="${i}">${x}</button>`).join('')}</div>
    <p class="note" style="margin-top:3cqw">${T.rvNote[s]}</p>
-   <a class="btn" id="rvgo" ${s<2?`target="_blank" rel="noopener" href="${link}"`:'style="opacity:.55"'}><span>${T.rvGo[s]}</span><i>→</i></a></div>
+   <a class="btn" id="rvgo" target="_blank" rel="noopener" href="${link}"><span>${T.rvGo[s]}</span><i>→</i></a></div>
   <div class="sec rv" style="--i:5"><div class="lbl">${T.rvHelp}</div><ul class="q">${T.rvQ.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="sec rv" style="--i:6"><div class="lbl">${T.rvPriv}</div><textarea id="priv" placeholder="…"></textarea><p class="note">${T.rvPrivP}</p>
    <button class="btn ghost" id="privsend" style="margin-top:3cqw"><span>${T.rvSend}</span><i>→</i></button><div class="thx ${S.rvSent?'show':''}" id="thx">${T.rvThx}</div></div>
