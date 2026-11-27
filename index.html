@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063A29" id="tc">
+<title>NoLo80 · Menu</title>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(font/BigShouldersDisplay-VF.ttf);font-weight:100 900}
+@font-face{font-family:"DM Mono";src:url(font/DMMono-Medium.ttf);font-weight:500}
+@font-face{font-family:"Permanent Marker";src:url(font/PermanentMarker-Regular.ttf)}
+@font-face{font-family:"Archivo";src:url(font/Archivo-400.ttf);font-weight:400}
+@font-face{font-family:"Archivo";src:url(font/Archivo-500.ttf);font-weight:500}
+@font-face{font-family:"Archivo";src:url(font/Archivo-600.ttf);font-weight:600}
+@font-face{font-family:"Archivo";src:url(font/Archivo-400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Archivo";src:url(font/Archivo-800i.ttf);font-weight:800;font-style:italic}
+:root{--verde:#063A29;--foresta:#20613E;--avorio:#EFEBD9;--sabbia:#EFD8B1;--rosa:#EBA493;--nero:#05080C;
+--d:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--b:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"DM Mono",ui-monospace,Menlo,monospace;--k:"Permanent Marker","Segoe Print",cursive;
+--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--nero);overflow:hidden}
+body{font-family:var(--b);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;align-items:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+svg.i{display:block;width:100%;height:auto;fill:currentColor}
+
+#app{container-type:inline-size;position:relative;width:min(100vw,480px);height:100vh;height:100dvh;max-height:960px;overflow:hidden;background:var(--bg0,var(--verde));transition:background .6s}
+@media(min-width:600px){#app{border-radius:28px;height:min(100dvh - 40px,880px)}}
+#sc{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y proximity;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior:contain;transition:opacity .25s}
+#sc::-webkit-scrollbar{display:none}
+#sc.swap{opacity:0}
+
+/* themes */
+.theme-verde{--bg:var(--verde);--fg:var(--avorio);--ac:var(--rosa);--bt:var(--rosa);--bf:var(--verde)}
+.theme-avorio{--bg:var(--avorio);--fg:var(--verde);--ac:var(--foresta);--bt:var(--foresta);--bf:var(--avorio)}
+.theme-sabbia{--bg:var(--sabbia);--fg:var(--nero);--ac:var(--foresta);--bt:var(--nero);--bf:var(--sabbia)}
+.theme-rosa{--bg:var(--rosa);--fg:var(--verde);--ac:var(--foresta);--bt:var(--verde);--bf:var(--rosa)}
+.theme-nero{--bg:var(--nero);--fg:var(--avorio);--ac:var(--rosa);--bt:var(--rosa);--bf:var(--nero)}
+.s{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--fg);padding:19cqw 7cqw 9cqw;display:flex;flex-direction:column;overflow:hidden}
+
+/* chrome */
+#hd{position:absolute;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:5cqw 7cqw 0;color:var(--hfg,var(--avorio));transition:color .5s;pointer-events:none}
+#hd .wm{width:21cqw}
+#lang{pointer-events:auto;font:500 3cqw/1 var(--m);letter-spacing:.14em;border:.35cqw solid currentColor;border-radius:99px;padding:1.6cqw 3.2cqw;display:flex;gap:1.6cqw;align-items:center}
+#lang span{opacity:.45;transition:opacity .3s}
+#lang span.on{opacity:1}
+#dots{position:absolute;z-index:10;right:2.2cqw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3.4cqw;color:var(--hfg,var(--avorio));transition:color .5s}
+#dots button{width:2.2cqw;height:2.2cqw;border-radius:50%;border:.3cqw solid currentColor;position:relative;opacity:.55;transition:all .35s var(--ease)}
+#dots button.on{background:currentColor;opacity:1;transform:scale(1.5)}
+#dots button i{position:absolute;right:5cqw;top:50%;transform:translateY(-50%);font:500 2.6cqw/1 var(--m);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;font-style:normal;transition:opacity .3s}
+#dots.lab button.on i{opacity:1}
+#pill{position:absolute;z-index:11;left:50%;bottom:5cqw;transform:translate(-50%,200%);background:var(--rosa);color:var(--verde);border-radius:99px;padding:3cqw 5.6cqw;display:flex;gap:3cqw;align-items:baseline;box-shadow:0 .8cqw 3cqw #0005;transition:transform .6s var(--ease)}
+#pill.show{transform:translate(-50%,0)}
+#pill span{font:500 2.6cqw/1 var(--m);letter-spacing:.14em;text-transform:uppercase}
+#pill b{font:900 6.4cqw/.8 var(--d);white-space:nowrap}
+#pill span{white-space:nowrap}
+#pill.bump{animation:bump .4s}
+@keyframes bump{40%{transform:translate(-50%,0) scale(1.12)}}
+
+/* shared type */
+.lbl{font:500 2.7cqw/1.25 var(--m);text-transform:uppercase;letter-spacing:.14em}
+.ln{display:block;overflow:hidden;padding-bottom:.6cqw;margin-bottom:-.6cqw}
+.rv{display:block;opacity:0;transform:translateY(60%);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.ln .rv{transform:translateY(105%);opacity:1}
+.in .rv{opacity:1;transform:none}
+.h1{font:900 26cqw/.82 var(--d);text-transform:uppercase}
+.h1 .ac,.ac{color:var(--ac)}
+.sub{font:500 italic 4.2cqw/1.3 var(--b);opacity:.9;margin-top:4cqw}
+.circle{border-radius:50%;background:var(--bt);color:var(--bf);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hand{font-family:var(--k);color:var(--ac);display:inline-block;transform:rotate(-3deg)}
+.hr{border-top:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent)}
+
+/* intro */
+.h1 .ln{white-space:nowrap}
+.cam .h1 .ln{white-space:normal}
+.intro .h1{font-size:22cqw}
+.intro .stampbox{position:absolute;right:-9cqw;top:106cqw;width:50cqw;color:var(--rosa)}
+.intro .sub{max-width:62cqw}
+.intro .stampbox .sp{animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro .pay{position:relative;font-size:9cqw;margin-top:9cqw;align-self:flex-start;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease) .9s}
+.intro.in .pay{clip-path:inset(0 0 0 0)}
+.intro .mq{position:absolute;left:0;right:0;bottom:19cqw;overflow:hidden;white-space:nowrap}
+.intro .mq div{display:inline-block;animation:mq 120s linear infinite;font:900 9cqw/1 var(--d);text-transform:uppercase;opacity:.9}
+.intro .mq span{margin-right:5cqw}.intro .mq span:nth-child(even){color:var(--rosa)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.intro .hint{position:absolute;left:7cqw;right:7cqw;bottom:8cqw;display:flex;justify-content:space-between;align-items:center}
+.intro .hint i{display:inline-block;font-style:normal;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(1.6cqw)}}
+
+/* chef & accordions */
+.chef .h1{font-size:20cqw;margin-top:2cqw}
+.chef .q{font:800 italic 6.4cqw/1.1 var(--b);letter-spacing:-.025em;color:var(--ac);margin:7cqw 0 6cqw}
+details{border-top:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent)}
+details:last-of-type{border-bottom:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:4cqw 0;font:500 2.7cqw/1.25 var(--m);text-transform:uppercase;letter-spacing:.14em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 6cqw/1 var(--b);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{font:400 4cqw/1.45 var(--b);padding:0 0 4cqw;animation:dn .5s var(--ease)}
+details p+p{margin-top:-2cqw}
+@keyframes dn{from{opacity:0;transform:translateY(-2cqw)}}
+.chef .tags{margin-top:auto;padding-top:6cqw;opacity:.7}
+
+/* regional */
+.reg .meta{display:flex;justify-content:space-between;opacity:.75}
+.reg .h1{font-size:22.5cqw;margin-top:3cqw}
+.reg .course{border-top:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent);padding:3.6cqw 0 4cqw}
+.reg .courses{margin-top:7cqw}
+.reg .course .lbl{opacity:.7;margin-bottom:1.4cqw}
+.reg .course .n{font:900 10cqw/.92 var(--d);text-transform:uppercase}
+.reg .course p{font:400 3.9cqw/1.38 var(--b);opacity:.9;margin-top:1.4cqw}
+.reg .wine{border-top:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent);padding:3.6cqw 0;display:flex;justify-content:space-between;gap:4cqw;align-items:baseline}
+.reg .wine .t{font:600 3.9cqw/1.3 var(--b);text-align:right}.reg .wine .t small{display:block;font:400 3.4cqw/1.3 var(--b);opacity:.8}
+.reg .tail{margin-top:auto;padding-top:5cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw}
+.reg .price{width:36cqw;height:36cqw;flex:none;transition:transform .5s var(--ease)}
+.reg .price b{font:900 16cqw/.9 var(--d)}
+.reg .price span{font:500 2.4cqw/1.2 var(--m);letter-spacing:.14em;text-transform:uppercase;margin-top:1cqw}
+.reg .price.pop{transform:scale(1.1) rotate(-6deg)}
+.reg .side{flex:1;display:flex;flex-direction:column;gap:4cqw;align-items:flex-start}
+.reg .inc{font:500 3.6cqw/1.45 var(--b)}
+.pick{border:.4cqw solid currentColor;border-radius:99px;padding:3.2cqw 5cqw;font:500 2.8cqw/1 var(--m);text-transform:uppercase;letter-spacing:.12em;display:inline-flex;align-items:center;gap:2.4cqw;transition:all .35s var(--ease)}
+.pick::before{content:"";width:3cqw;height:3cqw;border-radius:50%;border:.4cqw solid currentColor;transition:all .3s}
+.pick.on{background:var(--fg);color:var(--bg)}
+.pick.on::before{background:var(--bt);border-color:var(--bt);transform:scale(1.2)}
+.pick:active,.step button:active,.dc:active,.firebtn:active{transform:scale(.94)}
+
+/* dolci */
+.dolci .h1{font-size:21cqw;margin-top:2cqw}
+.dolci .sec{margin-top:6cqw}
+.dolci .sec>.lbl{display:flex;justify-content:space-between;opacity:.75;margin-bottom:3cqw;border-top:.35cqw solid color-mix(in srgb,var(--fg) 28%,transparent);padding-top:3.4cqw}
+.dcs{display:flex;flex-direction:column;gap:2.6cqw}
+.dc{display:flex;justify-content:space-between;align-items:center;gap:3cqw;border:.4cqw solid color-mix(in srgb,var(--fg) 35%,transparent);border-radius:4cqw;padding:3.4cqw 4.4cqw;transition:all .35s var(--ease)}
+.dc .n{font:900 9cqw/.95 var(--d);text-transform:uppercase}
+.dc p{font:400 3.4cqw/1.3 var(--b);opacity:.85;margin-top:.8cqw}
+.dc .ck{flex:none;width:7cqw;height:7cqw;border-radius:50%;border:.4cqw solid currentColor;transition:all .35s var(--ease)}
+.dc.on{background:var(--ac);color:var(--verde);border-color:var(--ac)}
+.dc.on .ck{background:var(--verde);border-color:var(--verde);transform:scale(1.15)}
+.xr{display:flex;justify-content:space-between;align-items:center;padding:2.6cqw 0;border-top:.25cqw solid color-mix(in srgb,var(--fg) 22%,transparent)}
+.xr:first-of-type{border-top:0}
+.xr .n{font:900 8cqw/1 var(--d);text-transform:uppercase}
+.xr .t{font:500 3.4cqw/1.3 var(--b);opacity:.85;flex:1;padding:0 3cqw}
+.xr b{font:900 9cqw/1 var(--d);color:var(--ac)}
+.am{display:flex;justify-content:space-between;align-items:center;padding:2.4cqw 0;border-top:.25cqw solid color-mix(in srgb,var(--fg) 22%,transparent)}
+.am:first-of-type{border-top:0}
+.am .n{font:900 8cqw/1 var(--d);text-transform:uppercase}
+.step{display:flex;align-items:center;gap:3cqw}
+.step button{width:9cqw;height:9cqw;border-radius:50%;border:.4cqw solid currentColor;font:500 5cqw/1 var(--b);display:grid;place-items:center;transition:transform .2s}
+.step b{font:900 8cqw/1 var(--d);min-width:7cqw;text-align:center;display:inline-block}
+.step b.t{animation:tick .3s var(--ease)}
+@keyframes tick{40%{transform:translateY(-1.6cqw)}}
+.pr{margin-top:3cqw;font:500 3.6cqw var(--b)}.pr b{font:900 9cqw/1 var(--d);color:var(--ac);margin-right:1.4cqw}
+
+/* camino */
+.cam .h1{font-size:17cqw;margin-top:2cqw}
+.cam .bg{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(120% 70% at 50% 100%,#EBA49355,transparent 70%)}
+.cam.on .bg{opacity:1;animation:flick 3.2s ease-in-out infinite}
+@keyframes flick{0%,100%{filter:brightness(1)}30%{filter:brightness(1.35)}55%{filter:brightness(.85)}75%{filter:brightness(1.2)}}
+.cam .em{position:absolute;bottom:-3cqw;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--sabbia);opacity:0;pointer-events:none}
+.cam.on .em{animation:rise var(--t,6s) linear var(--dl,0s) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--x,4cqw),-110cqw);opacity:0}}
+.cam .mid{display:flex;gap:5cqw;align-items:center;justify-content:space-between;margin-top:8cqw;position:relative}
+.cam .mid p{font:500 4.4cqw/1.35 var(--b)}.cam .mid p+p{font:400 3.6cqw/1.4 var(--b);opacity:.75;margin-top:2.4cqw}
+.firebtn{width:38cqw;height:38cqw;flex:none;background:transparent;color:var(--ac);border:.5cqw dashed var(--ac);transition:all .5s var(--ease);position:relative}
+.firebtn b{font:900 15cqw/.9 var(--d)}
+.firebtn span{font:500 2.3cqw/1.25 var(--m);letter-spacing:.12em;text-transform:uppercase;padding:0 4cqw;margin-top:1cqw}
+.firebtn em{position:absolute;top:-4cqw;font:500 2.6cqw/1 var(--m);letter-spacing:.14em;text-transform:uppercase;font-style:normal;background:var(--bg);padding:0 2cqw;color:var(--fg);opacity:.8}
+.cam.on .firebtn{background:var(--ac);color:var(--nero);border-style:solid;transform:scale(1.05);box-shadow:0 0 12cqw #EBA493aa}
+.cam .acc{margin-top:8cqw;position:relative}
+
+/* recap */
+.rc .h1{font-size:22cqw;margin-top:2cqw}
+.rc .rows{margin-top:6cqw}
+.rr{display:flex;justify-content:space-between;align-items:center;gap:3cqw;border-top:.25cqw solid color-mix(in srgb,var(--fg) 25%,transparent);padding:3cqw 0;min-height:15cqw}
+.rr .lbl{opacity:.7}
+.rr .v{font:600 4cqw/1.25 var(--b);text-align:right}
+.rr .v.empty{opacity:.5;font-weight:400}
+.rr .go{font:500 2.7cqw/1 var(--m);letter-spacing:.12em;text-transform:uppercase;border:.4cqw solid currentColor;border-radius:99px;padding:2.2cqw 3.6cqw}
+.tot{margin-top:auto;padding-top:6cqw;display:flex;justify-content:space-between;align-items:flex-end}
+.tot b{font:900 30cqw/.8 var(--d);color:var(--ac)}
+.tot .lbl{opacity:.75;padding-bottom:2cqw}
+.cp{margin-top:6cqw;background:var(--fg);color:var(--bg);border-radius:99px;padding:4.4cqw;text-align:center;font:500 3cqw/1 var(--m);text-transform:uppercase;letter-spacing:.14em;transition:transform .2s,background .3s}
+.cp.ok{background:var(--ac);color:var(--avorio)}
+.fn{margin-top:4cqw;font:500 2.5cqw/1.5 var(--m);letter-spacing:.1em;text-transform:uppercase;opacity:.55;text-align:center}
+
+/* language gate */
+#gate{position:absolute;inset:0;z-index:30;background:var(--verde);color:var(--avorio);padding:9cqw 7cqw 8cqw;display:flex;flex-direction:column;overflow:hidden;transition:transform 1s var(--ease)}
+#gate.out{transform:translateY(-101%)}
+#gate .gwm{width:34cqw;animation:gin 1s var(--ease) both}
+#gate .gst{position:absolute;right:-16cqw;top:14cqw;width:62cqw;color:var(--rosa);opacity:.95;animation:spin 120s linear infinite}
+#gate .gmid{margin-top:auto;position:relative;margin-bottom:6cqw}
+#gate .gmid>.lbl{opacity:.75;margin-bottom:5cqw;animation:gin 1s .25s var(--ease) both}
+.gbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:.4cqw solid color-mix(in srgb,var(--avorio) 35%,transparent);padding:3.4cqw 0;transition:color .3s,padding .4s var(--ease);animation:gin 1s .4s var(--ease) both}
+.gbtn+.gbtn{animation-delay:.52s;border-bottom:.4cqw solid color-mix(in srgb,var(--avorio) 35%,transparent)}
+.gbtn span{font:900 22cqw/.9 var(--d);text-transform:uppercase}
+.gbtn i{font:400 9cqw/1 var(--b);font-style:normal;transition:transform .4s var(--ease)}
+.gbtn:hover,.gbtn:active{color:var(--rosa);padding-left:3cqw}
+.gbtn:hover i,.gbtn:active i{transform:translateX(2cqw)}
+#gate .hand{color:var(--rosa);animation:gin 1s .8s var(--ease) both}
+#gate .gfoot{opacity:.6;animation:gin 1s 1s var(--ease) both}
+@keyframes gin{from{opacity:0;transform:translateY(5cqw)}}
+.still *{transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.ln .rv,.rv{opacity:1;transform:none}.intro .pay{clip-path:none}}
+</style></head>
+<body>
+<div id="app">
+  <header id="hd"><div class="wm"><svg class="i wm" xmlns="http://www.w3.org/2000/svg" viewBox="-35.4 -135.4 5998.7 1870.7" role="img" aria-label="NoLo80"><path fill="currentColor" fill-rule="evenodd" d="M80 1600V0H514L634 510L744 1336H796L740 686L716 0H1006V1600H550L430 1076L348 262H292L344 986L370 1600ZM1592 1620Q1372 1620 1273.5 1527Q1175 1434 1170 1218Q1168 1120 1167 1014Q1166 908 1166 799Q1166 690 1167 584Q1168 478 1170 380Q1175 165 1273.5 72.5Q1372 -20 1592 -20Q1813 -20 1909 72.5Q2005 165 2012 380Q2016 480 2018 586Q2020 692 2020 800.5Q2020 909 2018 1014.5Q2016 1120 2012 1218Q2005 1434 1909 1527Q1813 1620 1592 1620ZM1592 1376Q1651 1376 1681 1349.5Q1711 1323 1712 1274Q1717 1172 1719 1050Q1721 928 1721 799Q1721 670 1719 548Q1717 426 1712 324Q1711 276 1680 250Q1649 224 1592 224Q1535 224 1503.5 250Q1472 276 1470 324Q1466 426 1463.5 548Q1461 670 1461 799Q1461 928 1463.5 1050Q1466 1172 1470 1274Q1472 1323 1503.5 1349.5Q1535 1376 1592 1376ZM2179 1600V0H2479V1336H2873V1600ZM3396 1620Q3176 1620 3077.5 1527Q2979 1434 2974 1218Q2972 1120 2971 1014Q2970 908 2970 799Q2970 690 2971 584Q2972 478 2974 380Q2979 165 3077.5 72.5Q3176 -20 3396 -20Q3617 -20 3713 72.5Q3809 165 3816 380Q3820 480 3822 586Q3824 692 3824 800.5Q3824 909 3822 1014.5Q3820 1120 3816 1218Q3809 1434 3713 1527Q3617 1620 3396 1620ZM3396 1376Q3455 1376 3485 1349.5Q3515 1323 3516 1274Q3521 1172 3523 1050Q3525 928 3525 799Q3525 670 3523 548Q3521 426 3516 324Q3515 276 3484 250Q3453 224 3396 224Q3339 224 3307.5 250Q3276 276 3274 324Q3270 426 3267.5 548Q3265 670 3265 799Q3265 928 3267.5 1050Q3270 1172 3274 1274Q3276 1323 3307.5 1349.5Q3339 1376 3396 1376ZM4403 1620Q4186 1620 4087 1527Q3988 1434 3979 1218Q3978 1195 3978.5 1172.5Q3979 1150 3980 1128Q3981 1106 3983 1084Q3994 974 4035.5 910Q4077 846 4159 810V766Q4104 745 4061 697.5Q4018 650 4003 578Q3998 554 3994.5 516Q3991 478 3989.5 441Q3988 404 3989 382Q3998 166 4094 73Q4190 -20 4403 -20Q4616 -20 4711.5 73Q4807 166 4817 382Q4818 404 4816.5 441Q4815 478 4811.5 516Q4808 554 4803 578Q4788 650 4745.5 697.5Q4703 745 4647 766V812Q4721 848 4765.5 912Q4810 976 4823 1084Q4828 1117 4828.5 1150Q4829 1183 4827 1218Q4818 1434 4719.5 1527Q4621 1620 4403 1620ZM4403 1376Q4466 1376 4496.5 1345.5Q4527 1315 4527 1258Q4527 1224 4527 1189.5Q4527 1155 4527 1120.5Q4527 1086 4527 1052Q4527 995 4496.5 964.5Q4466 934 4403 934Q4340 934 4309.5 964.5Q4279 995 4279 1052Q4279 1103 4279 1155Q4279 1207 4279 1258Q4279 1315 4309.5 1345.5Q4340 1376 4403 1376ZM4403 648Q4466 648 4496.5 617.5Q4527 587 4527 530Q4527 483 4527 435.5Q4527 388 4527 342Q4527 285 4496.5 254.5Q4466 224 4403 224Q4340 224 4309.5 254.5Q4279 285 4279 342Q4279 365 4279 388.5Q4279 412 4279 436Q4279 460 4279 483.5Q4279 507 4279 530Q4279 587 4309.5 617.5Q4340 648 4403 648ZM5420 1620Q5221 1620 5112 1515.5Q5003 1411 4998 1218Q4995 1083 4994 941Q4993 799 4994 657Q4995 515 4998 380Q5003 186 5112 83Q5221 -20 5420 -20Q5617 -20 5725.5 83Q5834 186 5840 380Q5844 482 5846 588Q5848 694 5848 800.5Q5848 907 5846 1012Q5844 1117 5840 1218Q5834 1411 5725.5 1515.5Q5617 1620 5420 1620ZM5420 1376Q5534 1376 5540 1274Q5547 1121 5549.5 960Q5552 799 5549.5 638Q5547 477 5540 324Q5537 224 5420 224Q5301 224 5298 324Q5294 439 5291.5 558.5Q5289 678 5289 799Q5289 920 5291.5 1039.5Q5294 1159 5298 1274Q5301 1376 5420 1376Z"/></svg></div><button id="lang" aria-label="Language"><span data-l="it">IT</span><span data-l="en">EN</span></button></header>
+  <nav id="dots" aria-label="Sections"></nav>
+  <main id="sc"></main>
+  <div id="gate">
+    <div class="gwm"></div>
+    <div class="gst"></div>
+    <div class="gmid">
+      <div class="lbl">Scegli la lingua · Choose your language</div>
+      <button class="gbtn" data-lang="it"><span>Italiano</span><i>→</i></button>
+      <button class="gbtn" data-lang="en"><span>English</span><i>→</i></button>
+      <div class="hand" style="font-size:9cqw;margin-top:6cqw">Take it slow.</div>
+    </div>
+    <div class="lbl gfoot">Private dining · Milano</div>
+  </div>
+  <button id="pill"><span></span><b>€0</b></button>
+</div>
+<script>
+const D={"it": {"lang": "it", "other": "en", "other_label": "English", "total": "08", "cover": {"label": "Private dining", "t1": "Sapori", "t2": "d'Italia", "sub": "Quattro regioni, quattro tradizioni, un'esperienza da condividere", "menu": "Menù NoLo80", "menu_sub": "Un viaggio tra i sapori autentici della cucina italiana", "i1": "Esperienza su prenotazione · Massimo 6 ospiti", "i2": "Acqua, vino regionale, dolce e caffè inclusi", "i3": "Chef privato e servizio al tavolo inclusi"}, "chef": {"label": "Il volto dietro l'esperienza", "n1": "Chef", "n2": "Francesco", "n3": "Aruta", "sub": "La cucina come incontro, racconto e condivisione", "quote": "Ogni piatto racconta un luogo, una memoria, una tradizione.", "blocks": [["Una passione nata a Napoli", "Originario di Napoli, Francesco Aruta ha costruito il proprio percorso professionale nelle cucine milanesi, passando dalla preparazione dei piatti alla guida delle brigate."], ["Esperienza e tradizione", "Nel suo percorso ha lavorato in realtà come Le Biciclette, Drogherie Milanesi ed El Porteño, ricoprendo anche ruoli di responsabilità nella gestione delle cucine, nell'organizzazione del personale e nell'apertura di ristoranti."], ["A tavola con NoLo80", "Oggi porta questa esperienza direttamente nell'appartamento: prepara, serve e racconta i piatti della tradizione italiana, in un momento conviviale da vivere anche dietro le quinte."]], "tags": "Chef privato · Cucina italiana · Servizio in lingua italiana"}, "reg_label": "Menù degustazione regionale", "course_names": ["Antipasto", "Primo", "Secondo"], "wine": ["Vino regionale", "750 ml ogni 2 persone inclusi", "Ogni bottiglia aggiuntiva da 750 ml: 6 €"], "per": "a persona", "included": "Acqua · vino regionale · dolce a scelta · caffè inclusi", "menus": [{"key": "puglia", "region": "Puglia", "t": ["Puglia", "Secolare"], "sub": "Puglia · La cucina della terra", "price": 27, "theme": "verde", "c": [["Crostone", "Con stracciatella, pomodorini confit, pesto di basilico e origano fresco."], ["Alberobello", "Orecchiette fatte in casa con cime di rapa, acciughe e aglio."], ["Bombette pugliesi al camino", "Con patate al cartoccio, burro e panna acida."]]}, {"key": "milano", "region": "Lombardia", "t": ["Milano", "Segreta"], "sub": "Lombardia · Tradizione ed eleganza", "price": 30, "theme": "avorio", "c": [["Crostone", "Con crema di zola, noci tostate, miele e lardo."], ["Rosso Zafferano", "Risotto alla milanese con Grana Padano DOP e zafferano."], ["Costoletta alla milanese", "Costoletta di vitello con osso, impanata e fritta nel burro chiarificato, con verdure alla brace."]]}, {"key": "roma", "region": "Lazio", "t": ["Classico", "Romano"], "sub": "Lazio · I sapori della capitale", "price": 28, "theme": "sabbia", "c": [["Crostone", "Con burro morbido e alici."], ["Giallo Spaghettone", "Spaghetti freschi fatti in casa con tuorlo d'uovo, Grana Padano DOP e guanciale di Amatrice."], ["Puntine di maiale al camino", "Con verdure alla griglia: radicchio, patate, zucchine, melanzane e peperoni."]]}, {"key": "napoli", "region": "Campania", "t": ["Napoli", "Lenta"], "sub": "Campania · Il profumo della domenica", "price": 28, "theme": "rosa", "c": [["Crostone del piennolo", "Con pomodorini del piennolo, basilico, aglio e origano."], ["Profumo di domenica", "Tagliatelle fatte in casa con ragù alla bolognese."], ["Salsiccia al camino", "Con friarielli e peperoni alla brace."]]}], "dolci": {"label": "Il piacere di condividere", "t1": "Dolci", "t2": "& Bevande", "sub": "Ogni dettaglio è pensato per accompagnare la tua cena", "h_dessert": "Il dolce finale", "included": "Incluso", "desserts": [["Tiramisù", "Il grande classico italiano, cremoso e avvolgente."], ["Brownies", "Cioccolato intenso, consistenza morbida e golosa."], ["Cheesecake", "Una dolce nota fresca e delicata."]], "h_wine": "Acqua e vino", "rows": [["Acqua", "Una bottiglia ogni 2 persone inclusa", "Ogni bottiglia aggiuntiva", "2 €"], ["Vino regionale", "Una bottiglia da 750 ml ogni 2 persone inclusa", "Ogni bottiglia da 750 ml aggiuntiva", "6 €"]], "h_amari": "Amari con ghiaccio", "amari": ["Limoncello", "Amaro alle erbe", "Crema di whisky"], "amari_price": "3 €", "amari_note": "ciascuno", "foot": "Dolce a scelta e caffè inclusi in ogni menù."}, "camino": {"label": "Una serata da ricordare", "t1": "Il calore", "t2": "del camino", "sub": "Un'atmosfera raccolta per una cena indimenticabile", "p1": "Su richiesta, vivi la luce e il calore del camino acceso per tutta la serata.", "price": "+ €20", "price_note": "a prenotazione, non a persona", "p2": "Con il camino acceso, i piatti di carne possono essere cotti sul fuoco.", "blocks": [["Il tuo chef privato", ["La cena include chef privato, servizio al tavolo e la presentazione di ogni piatto."]], ["Preparazioni dal vivo", ["Lo chef arriva in appartamento due ore prima dell'orario concordato per la cena.", "Gli ospiti sono i benvenuti a guardare e partecipare alle preparazioni.", "L'intera zona cucina deve essere liberata e messa a disposizione dello chef per tutta la durata della preparazione."]]], "foot": "Solo su prenotazione · Massimo 6 ospiti"}, "foot": "NoLo80 · Private dining experience", "ui": {"hint": "Scorri", "pick": "Scegli questo menu", "picked": "Scelto", "nav_chef": "Chef", "nav_dolci": "Dolci", "nav_cam": "Camino", "nav_rc": "Calcolo", "rc_label": "Prima di prenotare", "rc1": "Il tuo", "rc2": "calcolo", "guests": "Ospiti", "menu": "Menu", "dessert": "Dolce", "fire": "Camino", "fire_on": "Acceso", "fire_off": "Spento", "choose": "Scegli", "total": "Totale", "copy": "Copia il riepilogo", "copied": "Copiato", "note": "Calcolo indicativo · non invia nessuna richiesta · solo su prenotazione · massimo 6 ospiti", "pill": "Il tuo calcolo"}}, "en": {"lang": "en", "other": "it", "other_label": "Italiano", "total": "08", "cover": {"label": "Private dining", "t1": "Flavours", "t2": "of Italy", "sub": "Four regions, four traditions, one shared experience", "menu": "The NoLo80 menu", "menu_sub": "An intimate journey through authentic Italian cuisine", "i1": "By reservation only · Maximum 6 guests", "i2": "Water, regional wine, dessert and coffee included", "i3": "Private chef and table service included"}, "chef": {"label": "The face behind the experience", "n1": "Chef", "n2": "Francesco", "n3": "Aruta", "sub": "Cooking as encounter, storytelling and sharing", "quote": "Every dish tells of a place, a memory, a tradition.", "blocks": [["A passion born in Naples", "Originally from Naples, Francesco Aruta built his professional path in Milan's kitchens, moving from preparing dishes to leading kitchen brigades."], ["Experience and tradition", "Along the way he has worked at Le Biciclette, Drogherie Milanesi and El Porteño, also holding positions of responsibility in kitchen management, staff organisation and restaurant openings."], ["At the table with NoLo80", "Today he brings this experience straight into the apartment: he prepares, serves and tells the stories of Italian traditional dishes, in a convivial moment to be enjoyed behind the scenes as well."]], "tags": "Private chef · Italian cuisine · Service in Italian"}, "reg_label": "Regional tasting menu", "course_names": ["Starter", "First course", "Main course"], "wine": ["Regional wine", "750 ml per 2 guests included", "Each additional 750 ml bottle: €6"], "per": "per person", "included": "Water · regional wine · choice of dessert · coffee included", "menus": [{"key": "puglia", "region": "Puglia", "t": ["Puglia", "Secolare"], "sub": "Puglia · The flavours of the land", "price": 27, "theme": "verde", "c": [["Crostone", "Toasted bread with stracciatella, confit cherry tomatoes, basil pesto and fresh oregano."], ["Alberobello", "Homemade orecchiette with turnip greens, anchovies and garlic."], ["Bombette pugliesi al camino", "Fireplace-grilled Puglian meat rolls with foil-baked potatoes, butter and sour cream."]]}, {"key": "milano", "region": "Lombardy", "t": ["Milano", "Segreta"], "sub": "Lombardy · Tradition and elegance", "price": 30, "theme": "avorio", "c": [["Crostone", "Toasted bread with Gorgonzola cream, toasted walnuts, honey and lardo."], ["Rosso Zafferano", "Milanese saffron risotto with Grana Padano PDO."], ["Costoletta alla milanese", "Bone-in veal cutlet, breaded and fried in clarified butter, with grilled vegetables."]]}, {"key": "roma", "region": "Lazio", "t": ["Classico", "Romano"], "sub": "Lazio · The flavours of Rome", "price": 28, "theme": "sabbia", "c": [["Crostone", "Toasted bread with softened butter and anchovies."], ["Giallo Spaghettone", "Fresh homemade spaghetti with egg yolk, Grana Padano PDO and Amatrice guanciale."], ["Puntine di maiale al camino", "Fireplace-grilled pork ribs with radicchio, potatoes, zucchini, eggplant and peppers."]]}, {"key": "napoli", "region": "Campania", "t": ["Napoli", "Lenta"], "sub": "Campania · The aroma of Sunday lunch", "price": 28, "theme": "rosa", "c": [["Piennolo Crostone", "Toasted bread with Piennolo cherry tomatoes, basil, garlic and oregano."], ["Profumo di domenica", "Homemade tagliatelle with slow-cooked Bolognese ragù."], ["Salsiccia al camino", "Fireplace-grilled sausage with friarielli greens and roasted peppers."]]}], "dolci": {"label": "The finishing touches", "t1": "Desserts", "t2": "& Drinks", "sub": "Everything you need to complete your evening", "h_dessert": "Choose your dessert", "included": "Included", "desserts": [["Tiramisù", "The timeless creamy Italian classic."], ["Brownies", "Rich chocolate, soft and indulgent."], ["Cheesecake", "A fresh, delicate sweet finish."]], "h_wine": "Water & wine", "rows": [["Water", "One bottle per 2 guests included", "Each additional bottle", "€2"], ["Regional wine", "One 750 ml bottle per 2 guests included", "Each additional 750 ml bottle", "€6"]], "h_amari": "After-dinner liqueurs · over ice", "amari": ["Limoncello", "Herbal amaro", "Whisky cream"], "amari_price": "€3", "amari_note": "each", "foot": "Dessert of your choice and coffee included in every menu."}, "camino": {"label": "An evening to remember", "t1": "The warmth", "t2": "of the fireplace", "sub": "A cosy setting for a memorable dinner", "p1": "On request, enjoy the glow and warmth of a lit fireplace throughout your evening.", "price": "+ €20", "price_note": "per booking, not per person", "p2": "When the fireplace is lit, meat dishes may be cooked over the fire.", "blocks": [["Your private chef", ["Dinner includes a private chef, table service and an introduction to each dish.", "Dish explanations are provided in Italian only."]], ["Live cooking preparations", ["The chef will arrive at the apartment two hours before the agreed dinner time.", "Guests are welcome to watch and take part in the on-site preparations.", "The entire kitchen area must be cleared and made available to the chef throughout the preparation period."]]], "foot": "By reservation only · Maximum 6 guests"}, "foot": "NoLo80 · Private dining experience", "ui": {"hint": "Scroll", "pick": "Choose this menu", "picked": "Chosen", "nav_chef": "Chef", "nav_dolci": "Desserts", "nav_cam": "Fireplace", "nav_rc": "Total", "rc_label": "Before you book", "rc1": "Your", "rc2": "total", "guests": "Guests", "menu": "Menu", "dessert": "Dessert", "fire": "Fireplace", "fire_on": "Lit", "fire_off": "Off", "choose": "Choose", "total": "Total", "copy": "Copy summary", "copied": "Copied", "note": "Estimate only · sends no request · by reservation only · maximum 6 guests", "pill": "Your total"}}};
+const STAMP=`<svg class="i st" xmlns="http://www.w3.org/2000/svg" viewBox="-8.8 -8.8 2017.6 2017.6" role="img" aria-label="NoLo80"><path fill="currentColor" fill-rule="evenodd" d="M30,1000a970,970 0 1,0 1940,0a970,970 0 1,0 -1940,0ZM113,1000a887,887 0 1,0 1774,0a887,887 0 1,0 -1774,0ZM127,1000a873,873 0 1,0 1746,0a873,873 0 1,0 -1746,0ZM380,1000a620,620 0 1,0 1240,0a620,620 0 1,0 -1240,0ZM271.3 867 174.4 844.9 181.9 812.1Q184.4 801 189.9 794.7Q195.3 788.4 202.8 786.4Q210.2 784.5 218.8 786.4Q227.4 788.4 233.2 793.4Q239.1 798.4 241.2 806.4Q243.4 814.5 240.9 825.6L236.7 843.7L274.7 852.4ZM223.6 840.7 227.6 823.3Q229.7 813.8 226.3 808.5Q222.8 803.1 215.4 801.4Q208 799.7 202.5 803.1Q197 806.4 194.9 815.8L190.9 833.2ZM307 738.5 215.6 699.5 228.4 669.6Q232.9 658.9 239.6 653.4Q246.2 648 253.9 647.2Q261.6 646.4 269.4 649.7Q278.3 653.5 283.2 661Q288.2 668.4 287.3 679L333.7 676.1L326.8 692.2L283.2 694.2L276.7 709.2L312.9 724.7ZM264.2 703.9 270.7 688.6Q274.8 679.2 272.4 673Q270.1 666.9 263.3 664Q256.4 661 250.5 663.6Q244.5 666.1 240.4 675.8L233.9 690.9ZM383.8 593.3Q377.2 603.3 367.1 607.3Q357.1 611.2 344.9 608.7Q332.7 606.3 319.4 597.5Q306.2 588.8 299.1 578.5Q292.1 568.3 291.8 557.5Q291.4 546.7 298 536.6Q304.8 526.4 314.8 522.6Q324.8 518.8 337 521.2Q349.2 523.6 362.5 532.4Q375.7 541.1 382.7 551.4Q389.8 561.6 390.2 572.4Q390.6 583.1 383.8 593.3ZM372 585.5Q377.9 576.6 373.5 565.8Q369.1 555.1 354 545.2Q339 535.2 327.4 535.4Q315.8 535.6 309.9 544.5Q303.9 553.5 308.4 564.1Q312.8 574.8 327.9 584.7Q342.9 594.7 354.5 594.6Q366 594.5 372 585.5ZM467.1 489.1Q459.8 496.7 451.6 499.7Q443.4 502.8 435.1 501.1Q426.9 499.4 419.7 492.7L430.7 481.3Q436.3 486.3 443.6 486.4Q450.9 486.4 457.2 479.9Q463 473.8 463.4 467.7Q463.8 461.6 459.3 457.3Q455.5 453.7 451.1 453.3Q446.7 452.9 440.6 455.2Q434.6 457.5 426.1 462.1Q414.7 468.3 405.6 467.6Q396.5 467 389.1 459.9Q380.5 451.7 381.2 440.6Q381.8 429.4 392.2 418.6Q402.2 408.2 413.6 407Q425.1 405.7 434.8 414.7L423.8 426.3Q421.2 423.8 417.4 422.9Q413.6 422.1 409.5 423.2Q405.3 424.4 401.6 428.3Q396.9 433 396.2 438.6Q395.4 444.2 399.5 448.1Q404.6 452.9 411.2 451.6Q417.9 450.3 429.5 444.1Q436.7 440.2 443.5 438.4Q450.3 436.5 456.8 437.9Q463.2 439.2 469.5 445.2Q475.2 450.7 477.2 458.1Q479.1 465.4 476.7 473.4Q474.3 481.5 467.1 489.1ZM566.8 402.1Q558.3 408.3 549.7 409.8Q541.1 411.4 533.3 408.2Q525.5 405.1 519.6 397.3L532.5 387.9Q537 393.9 544.2 395.3Q551.4 396.6 558.8 391.3Q565.6 386.4 567.1 380.5Q568.6 374.5 564.9 369.5Q561.8 365.2 557.5 364Q553.2 362.9 546.9 364Q540.6 365.2 531.3 368.2Q519 372.3 510.2 370Q501.3 367.8 495.3 359.5Q488.4 349.9 491 339.1Q493.7 328.2 505.7 319.4Q517.4 310.9 528.9 311.8Q540.5 312.6 548.4 323.2L535.5 332.6Q533.4 329.7 529.8 328.2Q526.2 326.7 522 327.1Q517.7 327.4 513.3 330.6Q507.8 334.4 506.1 339.8Q504.4 345.2 507.7 349.8Q511.8 355.4 518.6 355.3Q525.4 355.2 537.9 351.2Q545.7 348.7 552.7 348Q559.8 347.4 565.9 349.9Q572 352.4 577.1 359.4Q581.7 365.8 582.3 373.4Q582.9 381 579.1 388.5Q575.3 395.9 566.8 402.1ZM652.7 345.9 646.9 333.9 666.4 324.5 634.8 259 615.6 268.3 609.8 256.2 661.8 231.2 667.6 243.2 648.4 252.5 679.9 318 699.4 308.6 705.2 320.7ZM768 296.4 741.5 200.6 756.8 196.3 788.6 234.1 796.5 185.4 811.9 181.1 838.3 277 824.5 280.8 805.7 212.6 799.5 251.1 788 254.3 763 224.5 781.8 292.6ZM895.2 266.4 915.8 164.8 933.7 163.2 972.1 259.5 955.9 261 947.1 237.8 916 240.6 911.5 265ZM926.2 185.2 918.3 228.3 942.6 226.1 927.1 185.2ZM1167.3 278.5 1193.7 182.7 1255.2 199.7 1251.5 213.2 1204.5 200.2 1196.4 229.5 1235.9 240.4 1232.3 253.1 1192.9 242.3 1181.8 282.5ZM1292.9 319.7 1336.1 230.2 1393.2 257.7 1387.4 269.9 1343.8 248.9 1331.2 275 1371 294.1 1365.2 306.1 1325.4 287 1312.3 314.1 1356 335.1 1350.1 347.3ZM1409.1 382.5 1467.5 302.1 1493.8 321.2Q1503.3 328.1 1507.1 335.8Q1510.9 343.5 1510 351.1Q1509 358.8 1504 365.7Q1498.4 373.5 1490 376.6Q1481.7 379.8 1471.5 376.6L1464 422.4L1449.9 412.2L1457.6 369.2L1444.4 359.6L1421.3 391.4ZM1452.4 348.5 1465.9 358.3Q1474.1 364.3 1480.7 363.4Q1487.2 362.6 1491.5 356.6Q1495.9 350.5 1494.8 344.1Q1493.6 337.8 1485.1 331.6L1471.8 321.9ZM1509.6 462.2 1581.5 393.5 1592.5 405 1574.3 450.9 1620.9 434.8 1631.9 446.3 1560.1 515 1550.2 504.6 1601.3 455.8 1564.4 468.6 1556.2 460 1570.6 423.8 1519.6 472.6ZM1596.3 560.1 1695.6 530.1 1705.5 545 1638.9 624.6 1629.9 610.9 1646.1 592.2 1628.9 566.2 1605.3 573.7ZM1682.5 549 1640.8 562.4 1654.3 582.7 1683 549.7ZM1677.5 702.2 1756.5 668.5 1746 643.9 1758.4 638.6 1785.3 701.6 1772.9 706.9 1762.4 682.3 1683.4 716.1ZM1712.9 797.7 1816.4 804.5 1820.3 821.9 1730 873 1726.4 857.1 1748.2 845.3 1741.2 814.8 1716.5 813.6ZM1797.5 817.5 1753.8 815.4 1759.2 839.2 1797.7 818.4ZM1763.3 1103.4Q1764 1098 1767.2 1094Q1770.4 1090 1775.1 1088Q1779.8 1086 1785.2 1086.7Q1790.5 1087.5 1794.5 1090.6Q1798.5 1093.8 1800.5 1098.6Q1802.6 1103.3 1801.8 1108.6Q1801.1 1114 1797.9 1118Q1794.7 1122 1790 1124Q1785.3 1126 1779.9 1125.3Q1774.6 1124.6 1770.6 1121.4Q1766.6 1118.2 1764.6 1113.5Q1762.6 1108.7 1763.3 1103.4ZM1668.4 1319.5 1755.9 1366.6 1748.9 1379.6 1665.1 1381.8 1729.2 1416.3 1722.4 1428.9 1634.9 1381.8 1641.9 1368.8 1725.7 1366.7 1661.6 1332.2ZM1577.2 1460.3Q1584.7 1450.9 1595.1 1447.9Q1605.5 1444.9 1617.4 1448.4Q1629.3 1451.9 1641.8 1461.8Q1654.2 1471.8 1660.3 1482.6Q1666.3 1493.4 1665.7 1504.2Q1665.1 1515 1657.6 1524.4Q1650 1534 1639.7 1536.9Q1629.3 1539.8 1617.4 1536.3Q1605.5 1532.8 1593.1 1522.9Q1580.6 1513 1574.6 1502.1Q1568.5 1491.3 1569 1480.6Q1569.6 1469.9 1577.2 1460.3ZM1588.3 1469.2Q1581.7 1477.5 1585.1 1488.6Q1588.5 1499.7 1602.6 1510.9Q1616.7 1522.2 1628.3 1523Q1639.9 1523.9 1646.5 1515.6Q1653.2 1507.1 1649.8 1496.1Q1646.3 1485.1 1632.2 1473.8Q1618.1 1462.6 1606.6 1461.7Q1595.1 1460.7 1588.3 1469.2ZM1510.3 1536.8 1575.7 1611.7 1564.4 1621.6 1507.8 1556.9 1470.9 1589.1 1462.1 1578.9ZM1378.7 1633.8Q1389 1627.6 1399.8 1628.4Q1410.6 1629.3 1420.5 1636.8Q1430.4 1644.2 1438.6 1657.9Q1446.7 1671.5 1448.6 1683.8Q1450.5 1696.1 1446.1 1706Q1441.8 1715.9 1431.4 1722Q1420.9 1728.3 1410.2 1727.4Q1399.5 1726.5 1389.6 1719.1Q1379.7 1711.6 1371.5 1697.9Q1363.4 1684.3 1361.5 1672Q1359.6 1659.7 1363.9 1649.9Q1368.2 1640.1 1378.7 1633.8ZM1386 1646Q1376.8 1651.4 1376.1 1663Q1375.4 1674.6 1384.7 1690.1Q1393.9 1705.6 1404.5 1710.4Q1415 1715.3 1424.1 1709.9Q1433.4 1704.3 1434 1692.8Q1434.6 1681.2 1425.4 1665.8Q1416.1 1650.3 1405.7 1645.4Q1395.2 1640.4 1386 1646ZM1137.5 1757.9Q1142.8 1756.9 1147.6 1758.7Q1152.4 1760.5 1155.8 1764.4Q1159.2 1768.2 1160.1 1773.5Q1161.1 1778.8 1159.3 1783.6Q1157.5 1788.4 1153.7 1791.8Q1149.8 1795.2 1144.5 1796.2Q1139.2 1797.1 1134.4 1795.3Q1129.6 1793.5 1126.2 1789.7Q1122.8 1785.8 1121.9 1780.5Q1120.9 1775.2 1122.7 1770.4Q1124.5 1765.6 1128.4 1762.2Q1132.2 1758.8 1137.5 1757.9ZM903.8 1734.6 886 1832.4 870.4 1829.6 858.1 1781.8 829.9 1822.2 814.2 1819.4 832 1721.6 846.1 1724.2 833.4 1793.7 855.7 1761.7 867.4 1763.8 877.1 1801.5 889.7 1732.1ZM767.2 1703 762.5 1715.5 742.3 1708 716.8 1776 736.7 1783.5 732 1796 678.1 1775.7 682.8 1763.2 702.7 1770.7 728.2 1702.7 708 1695.1 712.7 1682.6ZM647.2 1651.2 596.2 1736.5 583.2 1728.8 627.3 1655.1 585.3 1629.9 592.2 1618.4ZM542.2 1582.7 454.5 1638 441 1626.2 484 1531.9 496.3 1542.6 485.7 1565 509.2 1585.5 529.9 1571.9ZM462.1 1616.4 498.7 1592.4 480.3 1576.3 461.4 1615.8ZM443.5 1489 365.8 1551 356.6 1539.5 387.6 1461.5 330.6 1506.9 321.7 1495.7 399.4 1433.7 408.6 1445.3 377.6 1523.2 434.5 1477.8ZM349.9 1349.9Q355.6 1360.5 354.2 1371.2Q352.9 1381.9 345 1391.5Q337.1 1401.1 323.1 1408.6Q309.1 1416.1 296.7 1417.5Q284.4 1418.8 274.7 1414Q265 1409.2 259.3 1398.6Q253.5 1387.8 254.9 1377.2Q256.3 1366.5 264.2 1356.9Q272.1 1347.4 286.1 1339.8Q300.1 1332.3 312.4 1331Q324.8 1329.6 334.4 1334.4Q344.1 1339.1 349.9 1349.9ZM337.4 1356.6Q332.3 1347.2 320.8 1346Q309.2 1344.8 293.4 1353.3Q277.5 1361.9 272.1 1372.2Q266.8 1382.5 271.8 1391.8Q276.9 1401.3 288.4 1402.5Q300 1403.6 315.8 1395.1Q331.7 1386.6 337.1 1376.3Q342.5 1366.1 337.4 1356.6ZM236.7 1103.4Q237.4 1108.7 235.4 1113.5Q233.4 1118.2 229.4 1121.4Q225.4 1124.6 220.1 1125.3Q214.7 1126 210 1124Q205.3 1122 202.1 1118Q198.9 1114 198.2 1108.6Q197.4 1103.3 199.5 1098.6Q201.5 1093.8 205.5 1090.6Q209.5 1087.5 214.8 1086.7Q220.2 1086 224.9 1088Q229.6 1090 232.8 1094Q236 1098 236.7 1103.4ZM458.9 1248V752H593.4L630.6 910.1L664.7 1166.2H680.8L663.5 964.7L656 752H745.9V1248H604.6L567.4 1085.6L541.9 833.2H524.6L540.7 1057.7L548.8 1248ZM851 935.1Q831.9 935.1 820.5 929.9Q809.1 924.7 803.8 913.2Q798.4 901.7 797.4 882.8Q797.2 878.4 797.1 870.9Q796.9 863.4 796.9 854.8Q796.9 846.2 797 838.4Q797.1 830.6 797.4 825.8Q798.4 807.2 803.7 795.7Q809 784.2 820.4 779Q831.8 773.7 851 773.7Q870.4 773.7 881.7 779Q892.9 784.4 898.2 795.8Q903.4 807.3 904.4 825.8Q904.7 830.2 904.8 837.8Q904.9 845.3 904.9 853.9Q904.9 862.5 904.8 870.2Q904.7 877.9 904.4 882.8Q903.4 901.4 898.2 912.9Q892.9 924.5 881.7 929.8Q870.4 935.1 851 935.1ZM851 906Q858.7 906 862 902.5Q865.2 899.1 865.3 892.7Q865.6 883.7 865.8 874Q866 864.3 866 854.3Q866 844.3 865.8 834.6Q865.6 824.9 865.3 815.9Q865.2 809.6 862 806.2Q858.7 802.9 851 802.9Q843.6 802.9 840.1 806.2Q836.7 809.6 836.4 815.9Q836.2 824.9 836 834.6Q835.9 844.4 835.9 854.4Q835.9 864.3 836 874.1Q836.2 883.8 836.4 892.7Q836.7 899.1 840.1 902.5Q843.6 906 851 906ZM788.4,952.2H913.4V975.8H788.4ZM1096.3 1254.2Q1029 1254.2 998.3 1225.4Q967.6 1196.5 964.8 1129.6Q964.5 1122.5 964.7 1115.5Q964.8 1108.5 965.2 1101.7Q965.5 1094.9 966.1 1088Q969.5 1053.9 982.4 1034.1Q995.2 1014.3 1020.6 1003.1V989.5Q1003.6 983 990.3 968.2Q976.9 953.5 972.3 931.2Q970.7 923.7 969.7 912Q968.6 900.2 968.1 888.7Q967.6 877.2 967.9 870.4Q970.7 803.5 1000.5 774.6Q1030.3 745.8 1096.3 745.8Q1162.3 745.8 1191.9 774.6Q1221.5 803.5 1224.6 870.4Q1224.9 877.2 1224.5 888.7Q1224 900.2 1222.9 912Q1221.8 923.7 1220.3 931.2Q1215.6 953.5 1202.5 968.2Q1189.3 983 1171.9 989.5V1003.7Q1194.9 1014.9 1208.7 1034.7Q1222.5 1054.6 1226.5 1088Q1228 1098.3 1228.2 1108.5Q1228.3 1118.7 1227.7 1129.6Q1224.9 1196.5 1194.4 1225.4Q1163.9 1254.2 1096.3 1254.2ZM1096.3 1178.6Q1115.8 1178.6 1125.3 1169.1Q1134.7 1159.7 1134.7 1142Q1134.7 1131.4 1134.7 1120.7Q1134.7 1110 1134.7 1099.4Q1134.7 1088.7 1134.7 1078.1Q1134.7 1060.5 1125.3 1051Q1115.8 1041.5 1096.3 1041.5Q1076.8 1041.5 1067.3 1051Q1057.8 1060.5 1057.8 1078.1Q1057.8 1093.9 1057.8 1110.1Q1057.8 1126.2 1057.8 1142Q1057.8 1159.7 1067.3 1169.1Q1076.8 1178.6 1096.3 1178.6ZM1096.3 952.9Q1115.8 952.9 1125.3 943.4Q1134.7 934 1134.7 916.3Q1134.7 901.7 1134.7 887Q1134.7 872.3 1134.7 858Q1134.7 840.4 1125.3 830.9Q1115.8 821.4 1096.3 821.4Q1076.8 821.4 1067.3 830.9Q1057.8 840.4 1057.8 858Q1057.8 865.1 1057.8 872.4Q1057.8 879.7 1057.8 887.2Q1057.8 894.6 1057.8 901.9Q1057.8 909.2 1057.8 916.3Q1057.8 934 1067.3 943.4Q1076.8 952.9 1096.3 952.9ZM1408.5 1254.2Q1346.8 1254.2 1313 1221.8Q1279.2 1189.4 1277.6 1129.6Q1276.7 1087.7 1276.4 1043.7Q1276.1 999.7 1276.4 955.7Q1276.7 911.6 1277.6 869.8Q1279.2 809.7 1313 777.7Q1346.8 745.8 1408.5 745.8Q1469.5 745.8 1503.2 777.7Q1536.8 809.7 1538.7 869.8Q1539.9 901.4 1540.5 934.3Q1541.1 967.1 1541.1 1000.2Q1541.1 1033.2 1540.5 1065.7Q1539.9 1098.3 1538.7 1129.6Q1536.8 1189.4 1503.2 1221.8Q1469.5 1254.2 1408.5 1254.2ZM1408.5 1178.6Q1443.8 1178.6 1445.7 1146.9Q1447.8 1099.5 1448.6 1049.6Q1449.4 999.7 1448.6 949.8Q1447.8 899.9 1445.7 852.4Q1444.7 821.4 1408.5 821.4Q1371.6 821.4 1370.6 852.4Q1369.4 888.1 1368.6 925.1Q1367.8 962.2 1367.8 999.7Q1367.8 1037.2 1368.6 1074.2Q1369.4 1111.3 1370.6 1146.9Q1371.6 1178.6 1408.5 1178.6Z"/></svg>`;
+const THEME={verde:['#EFEBD9','#063A29'],avorio:['#063A29','#EFEBD9'],sabbia:['#05080C','#EFD8B1'],rosa:['#063A29','#EBA493'],nero:['#EFEBD9','#05080C']};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+const S={lang:'it',guests:2,menu:-1,des:[],am:[0,0,0],fire:false,water:0,wine:0};
+try{const l=(navigator.language||'it').slice(0,2);if(l==='en')S.lang='en'}catch(e){}
+let cur=0,secs=[],tot=0,labT;
+const sc=$('#sc');
+
+const ln=(t,i,cls='')=>`<span class="ln"><span class="rv ${cls}" style="--i:${i}">${t}</span></span>`;
+const rv=(h,i,tag='div',cls='')=>`<${tag} class="rv ${cls}" style="--i:${i}">${h}</${tag}>`;
+const eur=(n,L)=>L.lang==='it'?`${n} €`:`€${n}`;
+
+function build(){
+  const L=D[S.lang];L.lang=S.lang;const U=L.ui;secs=[];
+  const c=L.cover;
+  secs.push({n:'NoLo80',t:'verde',cls:'intro',h:`
+   <div class="stampbox" id="stamp"><div class="sp">${STAMP}</div></div>
+   <div class="lbl rv" style="--i:0;opacity:.7">${c.label}</div>
+   <h1 class="h1" style="margin-top:6cqw">${ln(c.t1,1)}${ln(`<span class="ac">${c.t2}</span>`,2)}</h1>
+   <p class="sub rv" style="--i:3;max-width:70cqw">${c.sub}</p>
+   <div class="pay hand">Take it slow.</div>
+   <div class="mq"><div>${[0,1].map(()=>L.menus.map(m=>m.c.map(x=>`<span>${x[0]}</span>`).join('')).join('')).join('')}</div></div>
+   <div class="hint lbl"><span>${U.hint}</span><i>↓</i></div>`});
+  const ch=L.chef;
+  secs.push({n:U.nav_chef,t:'avorio',cls:'chef',h:`
+   <div class="lbl rv" style="--i:0;opacity:.7">${ch.label}</div>
+   <h1 class="h1">${ln(ch.n1,1)}${ln(ch.n2,2)}${ln(`<span class="ac">${ch.n3}</span>`,3)}</h1>
+   ${rv('&laquo;'+ch.quote+'&raquo;',4,'p','q')}
+   ${ch.blocks.map((b,i)=>`<details ${i==0?'open':''}><summary>${b[0]}</summary><p>${b[1]}</p></details>`).join('')}
+   <div class="tags lbl">${ch.tags}</div>`});
+  L.menus.forEach((m,i)=>{
+    secs.push({n:m.t[0],t:m.theme,cls:'reg',h:`
+     <div class="meta lbl rv" style="--i:0"><span>${m.region}</span><span>0${i+1} / 04</span></div>
+     <h1 class="h1">${ln(m.t[0],1)}${ln(`<span class="ac">${m.t[1]}</span>`,2)}</h1>
+     <p class="sub rv" style="--i:3">${m.sub}</p>
+     <div class="courses">${m.c.map((x,k)=>`<div class="course rv" style="--i:${4+k}"><div class="lbl">0${k+1} · ${L.course_names[k]}</div><div class="n">${x[0]}</div><p>${x[1]}</p></div>`).join('')}
+     <div class="wine rv" style="--i:7"><div class="lbl">${L.wine[0]}</div><div class="t">${L.wine[1]}<small>${L.wine[2]}</small></div></div></div>
+     <div class="tail rv" style="--i:8"><div class="side"><div class="inc">${L.included}</div><button class="pick" data-menu="${i}"></button></div>
+     <div class="price circle"><b data-n="${m.price}">${eur(0,L)}</b><span>${L.per}</span></div></div>`});
+  });
+  const d=L.dolci;
+  secs.push({n:U.nav_dolci,t:'verde',cls:'dolci',h:`
+   <div class="lbl rv" style="--i:0;opacity:.7">${d.label}</div>
+   <h1 class="h1">${ln(d.t1,1)}${ln(`<span class="ac">${d.t2}</span>`,2)}</h1>
+   <p class="sub rv" style="--i:3">${d.sub}</p>
+   <div class="sec rv" style="--i:4"><div class="lbl"><span>${d.h_dessert}</span><span>${d.included}</span></div>
+     <div class="dcs">${d.desserts.map((x,i)=>`<button class="dc" data-des="${i}"><span><div class="n">${x[0]}</div><p>${x[1]}</p></span><span class="ck"></span></button>`).join('')}</div></div>
+   <div class="sec rv" style="--i:5"><div class="lbl"><span>${d.h_wine}</span></div>
+     ${d.rows.map(r=>`<div class="xr"><div class="n">${r[0]}</div><div class="t">${r[1]}<br><small>${r[2]}</small></div><b>+${r[3]}</b></div>`).join('')}</div>
+   <div class="sec rv" style="--i:6"><div class="lbl"><span>${d.h_amari}</span><span>${d.amari_price} ${d.amari_note}</span></div>
+     ${d.amari.map((x,i)=>`<div class="am"><div class="n">${x}</div><div class="step"><button data-am="${i}" data-d="-1" aria-label="-">−</button><b data-ami="${i}">0</b><button data-am="${i}" data-d="1" aria-label="+">+</button></div></div>`).join('')}</div>
+   <div class="lbl" style="margin-top:6cqw;opacity:.6">${d.foot}</div>`});
+  const k=L.camino;
+  const em=Array.from({length:16},(_,i)=>`<i class="em" style="left:${(i*37+11)%96}%;--t:${5+(i*7)%5}s;--dl:${(i*0.7)%6}s;--x:${(i%2?1:-1)*(2+i%5)}cqw"></i>`).join('');
+  secs.push({n:U.nav_cam,t:'nero',cls:'cam',h:`<div class="bg"></div>${em}
+   <div class="lbl rv" style="--i:0;opacity:.7;position:relative">${k.label}</div>
+   <h1 class="h1" style="position:relative">${ln(k.t1,1)}${ln(`<span class="ac">${k.t2}</span>`,2)}</h1>
+   <p class="sub rv" style="--i:3;position:relative">${k.sub}</p>
+   <div class="mid rv" style="--i:4"><div><p>${k.p1}</p><p>${k.p2}</p></div>
+     <button class="firebtn circle" id="fire" aria-pressed="false"><em></em><b>${k.price}</b><span>${k.price_note}</span></button></div>
+   <div class="acc rv" style="--i:5">${k.blocks.map((b,i)=>`<details ${i==0?'open':''}><summary>${b[0]}</summary>${b[1].map(t=>`<p>${t}</p>`).join('')}</details>`).join('')}</div>
+   <div class="lbl" style="margin-top:auto;padding-top:6cqw;opacity:.8;position:relative">${k.foot}</div>`});
+  const stp=(id,l)=>`<div class="rr"><div class="lbl">${l}</div><div class="step"><button data-x="${id}" data-d="-1">−</button><b data-xv="${id}">0</b><button data-x="${id}" data-d="1">+</button></div></div>`;
+  secs.push({n:U.nav_rc,t:'avorio',cls:'rc',h:`
+   <div class="lbl rv" style="--i:0;opacity:.7">${U.rc_label}</div>
+   <h1 class="h1">${ln(U.rc1,1)}${ln(`<span class="ac">${U.rc2}</span>`,2)}</h1>
+   <div class="rows rv" style="--i:3">
+     ${stp('g',U.guests)}
+     <div class="rr"><div class="lbl">${U.menu}</div><div id="r-menu"></div></div>
+     <div class="rr"><div class="lbl">${U.dessert}</div><div class="v" id="r-des"></div></div>
+     ${stp('water',L.dolci.rows[0][0]+' +'+L.dolci.rows[0][3])}
+     ${stp('wine',L.dolci.rows[1][0]+' +'+L.dolci.rows[1][3])}
+     <div class="rr"><div class="lbl">${U.fire}</div><div class="v" id="r-fire"></div></div>
+     <div class="rr"><div class="lbl">${L.dolci.h_amari}</div><div class="v" id="r-am"></div></div>
+   </div>
+   <div class="tot"><div class="lbl">${U.total}</div><b id="r-tot">${eur(0,L)}</b></div>
+   <button class="cp" id="cp">${U.copy}</button>
+   <div class="fn">${U.note}</div>`});
+  sc.innerHTML=secs.map((s,i)=>`<section class="s theme-${s.t} ${s.cls}" id="s${i}" data-i="${i}">${s.h}</section>`).join('');
+  $('#dots').innerHTML=secs.map((s,i)=>`<button data-go="${i}" aria-label="${s.n}"><i>${s.n}</i></button>`).join('');
+  $('#pill span').textContent=U.pill;
+  $$('#lang span').forEach(s=>s.classList.toggle('on',s.dataset.l===S.lang));
+  document.documentElement.lang=S.lang;
+  observe();sync(true);
+}
+
+function money(n){return eur(n,{lang:S.lang})}
+function calc(){const L=D[S.lang];const m=S.menu>=0?L.menus[S.menu].price*S.guests:0;
+  return m+(S.fire?20:0)+S.water*2+S.wine*6+S.am.reduce((a,b)=>a+b,0)*3}
+function animNum(el,to,fmt,dur=700){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();
+  const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function sync(first){
+  const L=D[S.lang],U=L.ui;
+  $$('.pick').forEach(b=>{const on=S.menu==+b.dataset.menu;b.classList.toggle('on',on);b.textContent=on?U.picked:U.pick});
+  $$('.dc').forEach(b=>b.classList.toggle('on',S.des.includes(+b.dataset.des)));
+  $$('[data-ami]').forEach(b=>b.textContent=S.am[+b.dataset.ami]);
+  $$('[data-xv]').forEach(b=>b.textContent=S[b.dataset.xv==='g'?'guests':b.dataset.xv]);
+  const cam=$('.cam');if(cam){cam.classList.toggle('on',S.fire);$('#fire').setAttribute('aria-pressed',S.fire);$('#fire em').textContent=S.fire?U.fire_on:U.fire_off}
+  const rm=$('#r-menu');
+  if(S.menu>=0){const m=L.menus[S.menu];rm.className='v';rm.innerHTML=`${m.t[0]} ${m.t[1]}<br><small style="opacity:.7">${money(m.price)} × ${S.guests}</small>`}
+  else{rm.className='';rm.innerHTML=`<button class="go" data-go="2">${U.choose}</button>`}
+  const rd=$('#r-des');rd.textContent=S.des.length?S.des.map(i=>L.dolci.desserts[i][0]).join(' · '):'—';rd.classList.toggle('empty',!S.des.length);
+  const rf=$('#r-fire');rf.textContent=S.fire?U.fire_on+' · '+money(20):U.fire_off;rf.classList.toggle('empty',!S.fire);
+  const ra=$('#r-am');const am=S.am.map((n,i)=>n?`${L.dolci.amari[i]} × ${n}`:'').filter(Boolean);ra.textContent=am.length?am.join(' · '):'—';ra.classList.toggle('empty',!am.length);
+  const t=calc();const pill=$('#pill');
+  const was=tot;tot=t;pill.classList.toggle('show',t>0||S.menu>=0);
+  animNum($('b',pill),t,money,500);animNum($('#r-tot'),t,money,800);
+  if(!first&&t!==was){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump')}
+}
+
+/* visibility: scroll-driven (works for sections taller than the screen) */
+let ticking=false;
+function observe(){check()}
+let gated=true;
+function check(){
+  if(gated)return;
+  const H=sc.clientHeight,top=sc.scrollTop;let best=0,bi=cur;
+  $$('.s').forEach((s,i)=>{
+    const a=Math.max(top,s.offsetTop),b=Math.min(top+H,s.offsetTop+s.offsetHeight),v=Math.max(0,b-a);
+    if(v>best){best=v;bi=i}
+    const on=v>=Math.min(H*.35,s.offsetHeight*.5);
+    if(on&&!s.classList.contains('in')){s.classList.add('in');const p=$('.price b',s);if(p)animNum(p,+p.dataset.n,money,1100)}
+    else if(v<H*.04&&s.classList.contains('in')){s.classList.remove('in');const p=$('.price b',s);if(p){p.textContent=money(0);p.dataset.v=0}}
+  });
+  if(bi!==cur||!$('#dots button.on'))setActive(bi);
+}
+window.addEventListener('resize',check);
+function setActive(i){
+  cur=i;const [fg,bg]=THEME[secs[i].t];
+  $('#app').style.setProperty('--hfg',fg);$('#app').style.setProperty('--bg0',bg);$('#tc').content=bg;
+  $$('#dots button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  const dd=$('#dots');dd.classList.add('lab');clearTimeout(labT);labT=setTimeout(()=>dd.classList.remove('lab'),1400);
+}
+function go(i){const s=$('#s'+i);if(s)sc.scrollTo({top:s.offsetTop,behavior:'smooth'})}
+
+/* events */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined){vib();go(+t.dataset.go);return}
+  if(t.id==='pill'){vib();go(secs.length-1);return}
+  if(t.id==='lang'){vib();sc.classList.add('swap');setTimeout(()=>{S.lang=S.lang==='it'?'en':'it';build();const s=$('#s'+cur);sc.scrollTo({top:s.offsetTop,behavior:'instant'});sc.classList.remove('swap');setActive(cur);s.classList.add('in')},230);return}
+  if(t.classList.contains('pick')){vib();const i=+t.dataset.menu;S.menu=S.menu===i?-1:i;const pr=t.closest('.s').querySelector('.price');pr.classList.add('pop');setTimeout(()=>pr.classList.remove('pop'),450);sync();return}
+  if(t.classList.contains('dc')){vib();const i=+t.dataset.des;S.des=S.des.includes(i)?S.des.filter(x=>x!==i):[...S.des,i];sync();return}
+  if(t.dataset.am!==undefined){vib();const i=+t.dataset.am;S.am[i]=Math.max(0,Math.min(12,S.am[i]+ +t.dataset.d));sync();tick(`[data-ami="${i}"]`);return}
+  if(t.dataset.x){vib();const k=t.dataset.x,d=+t.dataset.d;
+    if(k==='g')S.guests=Math.max(1,Math.min(6,S.guests+d));else S[k]=Math.max(0,Math.min(20,S[k]+d));sync();tick(`[data-xv="${k}"]`);return}
+  if(t.id==='fire'){vib();S.fire=!S.fire;sync();return}
+  if(t.id==='cp'){copy(t);return}
+});
+function tick(sel){$$(sel).forEach(b=>{b.classList.remove('t');void b.offsetWidth;b.classList.add('t')})}
+function copy(btn){
+  const L=D[S.lang],U=L.ui;const m=S.menu>=0?L.menus[S.menu]:null;
+  const lines=['NoLo80 · Private dining',`${U.guests}: ${S.guests}`,m?`${U.menu}: ${m.t[0]} ${m.t[1]} (${money(m.price)} × ${S.guests})`:null,
+   S.des.length?`${U.dessert}: ${S.des.map(i=>L.dolci.desserts[i][0]).join(', ')}`:null,
+   S.fire?`${U.fire}: ${money(20)}`:null,S.water?`${L.dolci.rows[0][0]}: +${S.water}`:null,S.wine?`${L.dolci.rows[1][0]}: +${S.wine}`:null,
+   S.am.some(n=>n)?`${L.dolci.h_amari}: ${S.am.map((n,i)=>n?L.dolci.amari[i]+' × '+n:'').filter(Boolean).join(', ')}`:null,
+   `${U.total}: ${money(calc())}`,U.note].filter(Boolean).join('\n');
+  const ok=()=>{btn.textContent=U.copied;btn.classList.add('ok');setTimeout(()=>{btn.textContent=U.copy;btn.classList.remove('ok')},1800)};
+  try{navigator.clipboard.writeText(lines).then(ok,()=>fb())}catch(e){fb()}
+  function fb(){const ta=document.createElement('textarea');ta.value=lines;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}
+}
+sc.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const st=$('#stamp');if(st)st.style.transform=`rotate(${sc.scrollTop*.12}deg)`;check()})},{passive:true});
+if(location.search.includes('still'))document.documentElement.classList.add('still');
+$('#gate .gwm').innerHTML=$('#hd .wm').innerHTML;
+$('#gate .gst').innerHTML=STAMP;
+function enter(l){S.lang=l;gated=false;build();$('#gate').classList.add('out');setTimeout(()=>{check();$('#gate').style.display='none'},1000)}
+$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{vib();enter(b.dataset.lang)}));
+if(location.search.includes('skip')||location.search.includes('still')||location.hash){gated=false;$('#gate').style.display='none'}
+if(location.search.includes('lang=en'))S.lang='en';
+build();setTimeout(check,60);
+if(location.hash.startsWith('#s')){setTimeout(()=>{const s=$(location.hash);if(s){sc.scrollTo({top:s.offsetTop,behavior:'instant'});check()}},50)}
+if(location.hash.startsWith('#demo')){S.menu=0;S.guests=4;S.fire=true;S.des=[0,2];S.am=[1,0,2];S.wine=1;sync(true)}
+</script></body></html>
